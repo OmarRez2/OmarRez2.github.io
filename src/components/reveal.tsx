@@ -1,3 +1,6 @@
+import { cn } from "@/lib/utils";
+
+// Scroll-driven reveal implemented in CSS (.reveal in globals.css); no client JavaScript.
 export function Reveal({
   children,
   className,
@@ -6,5 +9,5 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  return <div className={className}>{children}</div>;
+  return <div className={cn("reveal", className)}>{children}</div>;
 }

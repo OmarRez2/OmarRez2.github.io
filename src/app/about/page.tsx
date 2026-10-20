@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Languages } from "lucide-react";
+import { ArrowRight, BookOpen, Download, GraduationCap, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/page-hero";
 import { Parallax } from "@/components/parallax";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { experiences, skills } from "@/lib/portfolio-data";
+import { SkillsLegend, SkillsMatrix } from "@/components/skills";
+import { experiences } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -54,28 +55,28 @@ export default function AboutPage() {
               <p>My work spans the full analysis lifecycle: understanding the business question, validating the data, modeling it with SQL and Power BI, building reliable DAX, and shaping the final story for decision-makers.</p>
               <p>I also enjoy teaching. Helping more than 100 learners has sharpened the way I explain technical ideas and design reports that feel intuitive from the first interaction.</p>
             </div>
-            <Button render={<Link href="/contact" />} className="mt-8 rounded-full">
-              Work with me <ArrowRight className="size-4" />
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button render={<Link href="/contact" />} className="rounded-full">
+                Work with me <ArrowRight className="size-4" />
+              </Button>
+              <Button render={<a href="/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf" download />} variant="outline" className="rounded-full">
+                Download CV <Download className="size-4" />
+              </Button>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section-pad border-y border-border/70 bg-card/35">
+      <section id="skills" className="section-pad scroll-mt-20 border-y border-border/70 bg-card/35">
         <div className="container-shell">
-          <SectionHeading eyebrow="Technical stack" title="Built for reliable, repeatable analysis." description="A balanced toolkit covering data preparation, modeling, visualization, and applied machine learning." />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {Object.entries(skills).map(([group, items], index) => (
-              <Reveal key={group} delay={index * 0.05} className="rounded-3xl border border-border/70 bg-background p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><BrainCircuit className="size-5" /></span>
-                  <h3 className="font-semibold capitalize">{group}</h3>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {items.map((item) => <span key={item} className="rounded-full border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">{item}</span>)}
-                </div>
-              </Reveal>
-            ))}
+          <SectionHeading
+            eyebrow="Skills & evidence"
+            title="Every skill, with where you can see it."
+            description="Links open the case studies that use each skill. Skills without a project link are listed on my CV or come from my roles and training."
+          />
+          <SkillsLegend className="mt-6" />
+          <div className="mt-10">
+            <SkillsMatrix />
           </div>
         </div>
       </section>
@@ -102,6 +103,16 @@ export default function AboutPage() {
                   </div>
                 </div>
                 {item.summary && <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">{item.summary}</p>}
+                {item.highlights.length ? (
+                  <ul className="mt-4 max-w-3xl space-y-2">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-3 text-sm leading-7 text-muted-foreground">
+                        <span aria-hidden className="mt-[0.7rem] size-1.5 shrink-0 rounded-full bg-primary/70" />
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </Reveal>
             ))}
           </div>

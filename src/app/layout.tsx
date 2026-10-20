@@ -3,7 +3,6 @@ import { AnalyticsConsent } from "@/components/analytics-consent";
 import { AnimatedBackground } from "@/components/animated-background";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
-import { PageTransition } from "@/components/page-transition";
 import { ThemeProvider } from "@/components/theme-provider";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import "./globals.css";
@@ -68,7 +67,10 @@ const personJsonLd = {
     "https://www.facebook.com/profile.php?id=100007444755586",
     "https://www.instagram.com/3omar_rez2/",
   ],
-  knowsAbout: ["Data Analysis", "Business Intelligence", "Power BI", "SQL", "Python", "DAX", "Data Modeling"],
+  knowsAbout: ["Data Analysis", "Business Intelligence", "Power BI", "DAX", "Power Query", "Data Modeling", "SQL", "T-SQL", "Python", "Pandas", "Excel", "KPI Reporting"],
+  knowsLanguage: ["ar", "en"],
+  worksFor: { "@type": "Organization", name: "Al Farouk Educational Services" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Benha University" },
 };
 
 export const viewport: Viewport = {
@@ -92,8 +94,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a className="skip-link" href="#main-content">Skip to content</a>
           <AnimatedBackground />
           <Navbar />
-          <main id="main-content" className="relative z-10 min-h-screen overflow-hidden">
-            <PageTransition>{children}</PageTransition>
+          <main id="main-content" className="relative z-10 min-h-screen overflow-clip">
+            {children}
           </main>
           <div className="relative z-10"><Footer /></div>
           <aside aria-label="Quick contact"><WhatsAppButton /></aside>

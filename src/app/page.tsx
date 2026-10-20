@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, CheckCircle2, Database, Download, Sparkles } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, Database, Download, Lightbulb, SearchCheck, Sparkles, Target, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { Parallax } from "@/components/parallax";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { experiences, projects, skills } from "@/lib/portfolio-data";
+import { SkillsLegend, SkillsSummary } from "@/components/skills";
+import { experiences, projects } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -21,10 +22,38 @@ export const metadata: Metadata = {
 };
 
 const impact = [
-  { value: 3, suffix: "+", label: "Years in data & AI" },
+  { value: 2, suffix: "+", label: "Years of data & AI experience" },
   { value: 190, suffix: "K+", label: "Records analyzed" },
   { value: 100, suffix: "+", label: "Learners mentored" },
   { value: projects.length, suffix: "", label: "Complete BI case studies" },
+];
+
+// Each step cites a real example from a published case study.
+const method = [
+  {
+    icon: Target,
+    title: "Frame the decision",
+    body: "Start from the question a team must answer, such as which regions and categories drive profitable growth.",
+    example: { label: "Sales Intelligence Hub", href: "/projects/sales-intelligence-hub" },
+  },
+  {
+    icon: SearchCheck,
+    title: "Validate the data",
+    body: "Profile, deduplicate, and flag exceptions instead of hiding them, like 9,333 transactions dated before customer registration.",
+    example: { label: "FinSight", href: "/projects/finsight-finance-analysis" },
+  },
+  {
+    icon: Workflow,
+    title: "Model and measure",
+    body: "Build a reusable SQL layer and a Power BI model with DAX for period comparisons, time intelligence, and drill-down.",
+    example: { label: "Bank Loan Portfolio", href: "/projects/bank-loan-analysis" },
+  },
+  {
+    icon: Lightbulb,
+    title: "Explain and recommend",
+    body: "Separate findings from recommendations and state the limits, such as reporting fare-only and surge-inclusive revenue side by side.",
+    example: { label: "Uber Trips Analytics", href: "/projects/uber-trips-analytics" },
+  },
 ];
 
 export default function Home() {
@@ -38,10 +67,10 @@ export default function Home() {
         <div className="absolute -right-36 bottom-0 -z-10 size-[30rem] rounded-full bg-primary/5 blur-3xl" />
 
         <div className="container-shell grid items-center gap-10 py-10 lg:min-h-[calc(88svh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-14">
-          <Reveal className="relative z-10">
+          <div className="hero-stagger relative z-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3.5 py-2 text-xs font-semibold text-primary">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-emerald-400/20" />
+                <span className="status-ping absolute inline-flex size-full rounded-full bg-emerald-400/60" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
               </span>
               Open to Data & BI opportunities
@@ -54,6 +83,9 @@ export default function Home() {
             </h1>
             <p className="mt-7 max-w-xl text-pretty text-base leading-8 text-muted-foreground sm:text-lg">
               I&apos;m Omar Rezk. I turn raw data into clear business decisions through trusted Power BI, SQL, and Python solutions that people can actually use.
+            </p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+              Currently <span className="font-semibold text-foreground">Marketing Data Analyst</span> at Al Farouk Educational Services and <span className="font-semibold text-foreground">Data Analysis Instructor</span> at eYouth.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button render={<Link href="/projects" />} size="lg" className="h-13 rounded-full bg-primary px-7 text-primary-foreground shadow-lg shadow-primary/15 hover:opacity-90">
@@ -70,9 +102,9 @@ export default function Home() {
                 </span>
               ))}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12} className="relative mx-auto w-full max-w-[34rem] lg:ml-auto">
+          <div className="hero-stagger relative mx-auto w-full max-w-[34rem] lg:ml-auto">
             <Parallax distance={22} className="relative">
               <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-primary/10 blur-2xl" />
               <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-border bg-slate-950 shadow-xl">
@@ -99,17 +131,18 @@ export default function Home() {
                 </div>
               </div>
             </Parallax>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="border-y border-border/70 bg-card/45">
         <div className="container-shell grid grid-cols-2 divide-x divide-y divide-border/70 sm:grid-cols-4 sm:divide-y-0">
           {impact.map((item, index) => (
-            <Reveal key={item.label} delay={index * 0.05} className="p-5 text-center sm:px-4 sm:py-8">
+            <div key={item.label} className="p-5 text-center sm:px-4 sm:py-8">
               <p className="text-2xl font-semibold tracking-[-0.04em] sm:text-3xl"><AnimatedCounter value={item.value} suffix={item.suffix} /></p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground sm:text-sm">{item.label}</p>
-            </Reveal>
+              <span aria-hidden className="grow-bar mx-auto mt-3 block h-0.5 w-10 origin-left rounded-full bg-primary/70" style={{ animationDelay: `${300 + index * 90}ms` }} />
+              <p className="mt-3 text-xs leading-5 text-muted-foreground sm:text-sm">{item.label}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -136,37 +169,53 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-pad border-y border-border/70 bg-card/35">
+      <section className="section-pad border-y border-border/70 bg-card/35" aria-labelledby="method-title">
+        <div className="container-shell">
+          <Reveal>
+            <p className="eyebrow">How I work</p>
+            <h2 id="method-title" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl lg:text-5xl">A repeatable path from question to recommendation.</h2>
+          </Reveal>
+          <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {method.map((step, index) => (
+              <li key={step.title} className="reveal group relative flex flex-col rounded-3xl border border-border/70 bg-background/80 p-6 transition hover:border-primary/35 hover:shadow-xl hover:shadow-primary/5">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground"><step.icon className="size-5" /></span>
+                  <span aria-hidden className="text-sm font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-6 text-lg font-semibold tracking-[-0.02em]">{step.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{step.body}</p>
+                <Link href={step.example.href} className="mt-5 inline-flex min-h-6 items-center gap-1.5 text-xs font-semibold text-primary underline-offset-4 hover:underline">
+                  See it in {step.example.label} <ArrowRight className="size-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-pad">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
             <SectionHeading
               eyebrow="Capabilities"
               title="A practical toolkit from data source to boardroom."
-              description="My work combines technical rigor, visual clarity, and a strong understanding of what the business actually needs to know."
+              description="Skills marked with a filled dot are used in the published case studies. The rest come from my CV, roles, and training."
             />
-            <div className="mt-8 rounded-3xl border border-border/70 bg-background/70 p-6">
+            <SkillsLegend className="mt-6" />
+            <div className="mt-8 rounded-3xl border border-border/70 bg-card/70 p-6">
               <Sparkles className="size-6 text-primary" />
               <p className="mt-4 text-sm font-semibold">The goal is never just a dashboard.</p>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">It is a reliable decision system people can understand, trust, and use.</p>
             </div>
+            <Button render={<Link href="/about#skills" />} variant="link" className="mt-6 h-auto p-0 text-primary">
+              See the evidence for each skill <ArrowRight className="size-4" />
+            </Button>
           </Reveal>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {Object.entries(skills).map(([group, items], index) => (
-              <Reveal key={group} delay={index * 0.05} className="rounded-3xl border border-border/70 bg-background/75 p-6 transition hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
-                <h3 className="font-semibold capitalize tracking-[-0.02em]">{group}</h3>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span key={item} className="rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground">{item}</span>
-                  ))}
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <SkillsSummary />
         </div>
       </section>
 
-      <section className="section-pad">
+      <section className="section-pad border-t border-border/70 bg-card/35">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <Reveal>
             <SectionHeading eyebrow="Experience" title="Analytics, teaching, and practical business experience." />

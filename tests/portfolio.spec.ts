@@ -13,6 +13,8 @@ for (const width of [390, 768, 1440]) {
   test(`routes, assets and accessibility at ${width}px`, async ({ page, request }, testInfo) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 900 });
+    // Audit the settled layout; scroll-driven reveals are covered by the motion test below.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     for (const route of routes) {
@@ -98,6 +100,8 @@ test("mobile navigation, filters, image inspection, theme and keyboard", async (
 });
 
 test("CV download and light-mode contrast", async ({ page, request }) => {
+  // Contrast is audited in the settled state, not mid-way through the hero entrance.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const href = await page.getByRole("link", { name: "Download CV" }).getAttribute("href");
   const response = await request.get(href!);
@@ -136,4 +140,52 @@ test("not-found response and reduced motion", async ({ page }) => {
   expect((await page.goto("/missing-audit-page/"))?.status()).toBe(404);
   await expect(page.locator("main h1")).toBeVisible();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
+});
+
+test("scroll reveals settle fully visible and motion respects reduced-motion", async ({ page }) => {
+  test.setTimeout(300_000);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of routes) {
+      await page.goto(route);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y <= height; y += 700) await page.evaluate(top => scrollTo(0, top), y);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(150);
+      const hidden = await page.locator(".reveal").evaluateAll(nodes => nodes.filter(node => Number(getComputedStyle(node).opacity) < 0.99).length);
+      expect(hidden, `${route} at ${width}px`).toBe(0);
+    }
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  expect(await page.locator(".reveal").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  expect(await page.locator(".hero-stagger > *").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+});
+
+test("skills link to their evidence and case studies expose section navigation", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "See the evidence for each skill" }).click();
+  await expect(page).toHaveURL(/\/about\/?#skills$/);
+  const skills = page.locator("#skills");
+  await expect(skills.getByText("Field parameters", { exact: true })).toBeVisible();
+  for (const href of await skills.locator("a").evaluateAll(links => [...new Set(links.map(link => (link as HTMLAnchorElement).href))])) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  await page.goto("/projects/finsight-finance-analysis/");
+  const sections = page.getByRole("navigation", { name: "Case study sections" });
+  for (const href of await sections.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")!))) {
+    await expect(page.locator(href)).toHaveCount(1);
+  }
+  await sections.getByRole("link", { name: "Build highlights" }).click();
+  await expect(page.getByRole("heading", { name: "Under the hood." })).toBeInViewport();
+});
+
+test("sitemap lists final trailing-slash URLs", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const locs = [...xml.matchAll(/<loc>https:\/\/omarrez2\.github\.io([^<]*)<\/loc>/g)].map(match => match[1]);
+  expect(locs.length).toBe(routes.length);
+  for (const path of locs) {
+    expect(path, path).toMatch(/\/$/);
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
 });

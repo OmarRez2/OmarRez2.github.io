@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectImage } from "@/components/project-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, Layers3, Lightbulb, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, Cpu, Layers3, Lightbulb, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/lib/portfolio-data";
@@ -42,12 +42,26 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
   const project = projects[index];
   if (!project) notFound();
   const nextProject = projects[(index + 1) % projects.length];
+  const previousProject = projects[(index - 1 + projects.length) % projects.length];
+  const sections = [
+    { id: "context", label: "Context" },
+    { id: "approach", label: "Approach & outcomes" },
+    { id: "build", label: "Build highlights" },
+    { id: "recommendations", label: "Recommendations" },
+    ...(project.gallery.length > 1 ? [{ id: "gallery", label: "Gallery" }] : []),
+  ];
+  const facts = [
+    { label: "Domain", value: project.domain },
+    { label: "Data", value: project.scale },
+    ...(project.reportPages ? [{ label: "Report", value: `${project.reportPages} Power BI pages` }] : []),
+    { label: "Year", value: project.year },
+  ];
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
     description: project.description,
-    url: `https://omarrez2.github.io/projects/${project.slug}`,
+    url: `https://omarrez2.github.io/projects/${project.slug}/`,
     image: `https://omarrez2.github.io${project.image}`,
     author: {
       "@type": "Person",
@@ -67,7 +81,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
         <div className="hero-grid absolute inset-0 -z-20 opacity-45" />
         <div className="absolute right-0 top-0 -z-10 size-[32rem] rounded-full bg-primary/10 blur-3xl" />
         <div className="container-shell py-14 sm:py-20 lg:py-24">
-          <Reveal>
+          <div className="hero-stagger">
             <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-primary">
               <ArrowLeft className="size-4" /> All projects
             </Link>
@@ -81,12 +95,30 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                 View repository <Code2 className="size-4" />
               </Button>
             </div>
-            <div className="mt-10 flex flex-wrap gap-2">
-              {project.tech.map((item) => <span key={item} className="rounded-full border border-border bg-card/75 px-3.5 py-2 text-xs font-semibold text-muted-foreground backdrop-blur">{item}</span>)}
-            </div>
-          </Reveal>
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 lg:grid-cols-4">
+              {facts.map((fact) => (
+                <div key={fact.label} className="bg-card/90 p-4 backdrop-blur sm:p-5">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{fact.label}</dt>
+                  <dd className="mt-1.5 text-sm font-semibold leading-6">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools used">
+              {project.tech.map((item) => <li key={item} className="rounded-full border border-border bg-card/75 px-3.5 py-2 text-xs font-semibold text-muted-foreground backdrop-blur">{item}</li>)}
+            </ul>
+          </div>
         </div>
       </header>
+
+      <nav aria-label="Case study sections" className="sticky top-16 z-30 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+        <div className="container-shell flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+          {sections.map((section) => (
+            <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground">
+              {section.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       <section className="pt-10 sm:pt-14">
         <div className="container-shell">
@@ -118,7 +150,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="section-pad">
+      <section id="context" className="section-pad scroll-mt-32">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow">Context</p>
@@ -137,7 +169,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="section-pad border-y border-border/70 bg-card/35">
+      <section id="approach" className="section-pad scroll-mt-32 border-y border-border/70 bg-card/35">
         <div className="container-shell grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="eyebrow">Approach</p>
@@ -166,7 +198,27 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="section-pad">
+      <section id="build" className="section-pad scroll-mt-32">
+        <div className="container-shell">
+          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow">Build highlights</p>
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Under the hood.</h2>
+            </div>
+            <p className="max-w-md text-sm leading-7 text-muted-foreground">Technical details you can check in the repository.</p>
+          </Reveal>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {project.buildHighlights.map((item) => (
+              <li key={item} className="reveal flex gap-4 rounded-2xl border border-border/70 bg-card p-5 sm:p-6">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Cpu className="size-4" /></span>
+                <p className="text-sm leading-7 text-muted-foreground">{item}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="recommendations" className="section-pad scroll-mt-32 border-t border-border/70 bg-card/35">
         <div className="container-shell grid gap-12 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
           <Reveal>
             <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
@@ -190,7 +242,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
       </section>
 
       {project.gallery.length > 1 ? (
-        <section className="section-pad">
+        <section id="gallery" className="section-pad scroll-mt-32">
           <div className="container-shell">
             <Reveal>
               <p className="eyebrow">Dashboard gallery</p>
@@ -212,8 +264,13 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
           <Reveal className="rounded-[2rem] border border-border/70 bg-card p-7 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Next case study</p>
             <h2 className="mt-4 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">{nextProject.title}</h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">{nextProject.description}</p>
-            <Button render={<Link href={`/projects/${nextProject.slug}`} />} variant="link" className="mt-5 h-auto p-0 text-primary">Explore project <ArrowRight className="size-4" /></Button>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">{nextProject.headline}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button render={<Link href={`/projects/${nextProject.slug}`} />} variant="link" className="h-auto p-0 text-primary">Explore {nextProject.shortTitle} <ArrowRight className="size-4" /></Button>
+              <Link href={`/projects/${previousProject.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground">
+                <ArrowLeft className="size-4" /> Previous: {previousProject.shortTitle}
+              </Link>
+            </div>
           </Reveal>
           <Reveal delay={0.05} className="flex rounded-[2rem] bg-slate-950 p-7 text-white sm:p-10 lg:w-80 lg:flex-col lg:justify-between">
             <div>
