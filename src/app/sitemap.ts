@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}/projects/${project.slug}/`,
     changeFrequency: "monthly",
     priority: 0.85,
-    images: [`${siteUrl}${project.image}`],
+    images: project.views.map((view) => `${siteUrl}${view.src}`),
   }));
 
   return [...corePages, ...projectPages];

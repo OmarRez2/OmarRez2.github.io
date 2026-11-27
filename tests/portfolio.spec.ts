@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const routes = ["/", "/about/", "/projects/", "/certificates/", "/contact/", "/privacy/",
-  ...["finsight-finance-analysis", "sales-intelligence-hub", "uber-trips-analytics", "bank-loan-analysis", "pizza-sales-performance"].map(slug => `/projects/${slug}/`)];
+  ...["finsight-finance-analysis", "meridian-supply-chain-intelligence", "sales-intelligence-hub", "uber-trips-analytics", "bank-loan-analysis", "pizza-sales-performance"].map(slug => `/projects/${slug}/`)];
 
 test.beforeEach(async ({ page }) => {
   // Do not contaminate the owner's real analytics during tests.
@@ -13,7 +13,7 @@ for (const width of [390, 768, 1440]) {
   test(`routes, assets and accessibility at ${width}px`, async ({ page, request }, testInfo) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 900 });
-    // Audit the settled layout; scroll-driven reveals are covered by the motion test below.
+    // Audit with reduced motion; interaction motion is covered by its own tests below.
     await page.emulateMedia({ reducedMotion: "reduce" });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -57,7 +57,9 @@ test("static content remains readable without JavaScript", async ({ browser, bas
     }), route).toBe(true);
   }
   await page.goto(`${baseURL}/projects/`);
-  await expect(page.locator("main article")).toHaveCount(5);
+  await expect(page.locator("main article")).toHaveCount(6);
+  await page.goto(`${baseURL}/`);
+  await expect(page.getByRole("link", { name: "Flagship case study: FinSight" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navigation without JavaScript" })).toBeVisible();
   await page.goto(`${baseURL}/contact/`);
   await expect(page.getByRole("button", { name: "Open email app" })).toBeDisabled();
@@ -72,9 +74,10 @@ test("mobile navigation, filters, image inspection, theme and keyboard", async (
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/\/projects\/?$/);
-  await page.getByRole("button", { name: "Python", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Python", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("main article")).toHaveCount(3);
+  await page.getByRole("button", { name: /^Python/ }).click();
+  await expect(page.getByRole("button", { name: /^Python/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main article")).toHaveCount(4);
+  await expect(page.getByRole("status").filter({ hasText: "Showing" })).toHaveText("Showing 4 of 6 case studies: Python.");
   await page.goto("/projects/sales-intelligence-hub/");
   await page.getByRole("button", { name: /^Expand / }).first().click();
   const dialog = page.getByRole("dialog");
@@ -142,24 +145,108 @@ test("not-found response and reduced motion", async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
 });
 
-test("scroll reveals settle fully visible and motion respects reduced-motion", async ({ page }) => {
-  test.setTimeout(300_000);
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 844 });
-    for (const route of routes) {
-      await page.goto(route);
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
-      for (let y = 0; y <= height; y += 700) await page.evaluate(top => scrollTo(0, top), y);
-      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-      await page.waitForTimeout(150);
-      const hidden = await page.locator(".reveal").evaluateAll(nodes => nodes.filter(node => Number(getComputedStyle(node).opacity) < 0.99).length);
-      expect(hidden, `${route} at ${width}px`).toBe(0);
-    }
+test("home first screen answers what Omar does, which project proves it, and where to inspect or contact", async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const inFirstScreen = [
+      page.getByRole("heading", { level: 1, name: /Data Analyst & Power BI Developer/ }),
+      page.getByRole("link", { name: "Flagship case study: FinSight" }),
+      page.getByRole("link", { name: "Download CV" }),
+      page.getByRole("link", { name: "orezk337@gmail.com" }).first(),
+      page.getByRole("link", { name: "LinkedIn" }).first(),
+    ];
+    for (const locator of inFirstScreen) await expect(locator).toBeInViewport();
+    // The flagship's dashboard preview starts on the first screen too.
+    const preview = page.getByRole("img", { name: /FinSight — Finance Analysis: Overview Analysis dashboard/ });
+    expect((await preview.boundingBox())!.y, `${viewport.width}px`).toBeLessThan(viewport.height);
   }
+});
+
+test("case studies lead with the dashboard, contribution, finding and evidence", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of routes.filter(route => route.startsWith("/projects/") && route !== "/projects/")) {
+    await page.goto(route);
+    // The dashboard image and its Inspect control both start on the first screen.
+    await expect(page.getByRole("button", { name: /^Expand / })).toBeInViewport();
+    const dashboard = page.locator("header").getByRole("img", { name: /dashboard, .* page$/ });
+    expect((await dashboard.boundingBox())!.y, route).toBeLessThan(900);
+    const summary = page.locator("#summary");
+    for (const term of ["Business question", "My contribution", "Supported finding", "Inspect the work"]) {
+      await expect(summary.getByText(term, { exact: false }).first(), `${route}: ${term}`).toBeVisible();
+    }
+    for (const href of await page.locator("#evidence a").evaluateAll(links => links.map(link => (link as HTMLAnchorElement).href))) {
+      expect(href, route).toMatch(/^https:\/\/(github\.com\/OmarRez2\/|omarrez2\.github\.io\/meridian-intelligence\/)/);
+    }
+    await expect(page.getByText("These are findings from the data, not results a business has reported.")).toBeAttached();
+  }
+});
+
+test("a phone visitor can read dashboard labels at actual size", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/finsight-finance-analysis/");
+  await page.getByRole("button", { name: "Transactions" }).first().click();
+  await expect(page.getByRole("button", { name: "Transactions" }).first()).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /^Expand / }).click();
+  const viewer = page.getByRole("dialog", { name: /dashboard viewer/ });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Actual size" })).toHaveAttribute("aria-pressed", "true");
+  const pane = viewer.getByTestId("viewer-pane");
+  const image = pane.getByRole("img");
+  await expect(image).toHaveAttribute("src", /finsight-transactions/);
+  await image.evaluate((img: HTMLImageElement) => img.decode());
+  // Rendered at the screenshot's native width (1:1 pixels), inside a pannable pane.
+  // offsetWidth is the layout width, unaffected by the viewer's scale-in transition.
+  const sizes = await image.evaluate((img: HTMLImageElement) => ({ rendered: img.offsetWidth, natural: img.naturalWidth }));
+  expect(Math.round(sizes.rendered)).toBe(sizes.natural);
+  expect(await pane.evaluate(el => el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === "auto")).toBe(true);
+  await viewer.getByRole("button", { name: "Fit" }).click();
+  expect((await viewer.getByTestId("viewer-pane").getByRole("img").boundingBox())!.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press("Escape");
+  await expect(viewer).not.toBeVisible();
+});
+
+test("motion explains interactions and settles; reduced motion removes it", async ({ page }) => {
+  // Record the elements that carry a view-transition name when a route transition starts.
+  await page.addInitScript(() => {
+    const w = window as unknown as { __vt: string[][] };
+    w.__vt = [];
+    const original = Document.prototype.startViewTransition;
+    if (!original) return;
+    Document.prototype.startViewTransition = function (this: Document, ...args: Parameters<Document["startViewTransition"]>) {
+      w.__vt.push([...document.querySelectorAll("*")].map(el => getComputedStyle(el).viewTransitionName).filter(name => name && name !== "none"));
+      return original.apply(this, args);
+    } as Document["startViewTransition"];
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/projects/");
+  // Filtering: cards leave and re-flow, then everything visible is fully opaque.
+  const filters = page.getByRole("group", { name: "Filter projects" });
+  await filters.getByRole("button", { name: /^Team project/ }).click();
+  await expect(page.locator("main article")).toHaveCount(1);
+  await filters.getByRole("button", { name: /^All/ }).click();
+  await expect(page.locator("main article")).toHaveCount(6);
+  await expect.poll(() => page.locator("[data-project]").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).opacity === "1"))).toBe(true);
+  // Opening a project morphs its preview into the case-study dashboard; the header stays anchored.
+  await page.locator("[data-project='uber-trips-analytics'] a").click();
+  await expect(page).toHaveURL(/\/projects\/uber-trips-analytics\/?$/);
+  await expect(page.locator("main h1")).toHaveText("Uber Trips Analytics");
+  const names = await page.evaluate(() => (window as unknown as { __vt: string[][] }).__vt.flat());
+  expect(names).toContain("shot-uber-trips-analytics");
+  expect(names).toContain("site-header");
+  expect(await page.locator("main h1").evaluate(el => getComputedStyle(el).opacity)).toBe("1");
+
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  expect(await page.locator(".reveal").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
-  expect(await page.locator(".hero-stagger > *").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  await page.goto("/projects/finsight-finance-analysis/");
+  await page.getByRole("button", { name: /^Expand / }).click();
+  const viewer = page.getByRole("dialog", { name: /dashboard viewer/ });
+  await expect(viewer).toBeVisible();
+  const durations = await viewer.evaluate(el => ({
+    dialog: parseFloat(getComputedStyle(el).transitionDuration),
+    swap: parseFloat(getComputedStyle(el.querySelector(".view-swap")!).animationDuration),
+  }));
+  expect(durations.dialog).toBeLessThan(0.001);
+  expect(durations.swap).toBeLessThan(0.001);
 });
 
 test("skills link to their evidence and case studies expose section navigation", async ({ page, request }) => {
@@ -176,8 +263,8 @@ test("skills link to their evidence and case studies expose section navigation",
   for (const href of await sections.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")!))) {
     await expect(page.locator(href)).toHaveCount(1);
   }
-  await sections.getByRole("link", { name: "Build highlights" }).click();
-  await expect(page.getByRole("heading", { name: "Under the hood." })).toBeInViewport();
+  await sections.getByRole("link", { name: "Evidence & definitions" }).click();
+  await expect(page.getByRole("heading", { name: "Check the work yourself." })).toBeInViewport();
 });
 
 test("sitemap lists final trailing-slash URLs", async ({ request }) => {

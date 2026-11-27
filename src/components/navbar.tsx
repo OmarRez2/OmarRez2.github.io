@@ -42,6 +42,7 @@ export function Navbar() {
 
   return (
     <motion.header
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
         compact ? "border-border/70 bg-background/90 shadow-lg shadow-slate-950/5" : "border-border/45 bg-background/70",

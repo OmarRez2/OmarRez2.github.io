@@ -8,18 +8,18 @@ import { projects } from "@/lib/portfolio-data";
 export const metadata: Metadata = {
   title: "Projects",
   description: "Power BI, SQL, Python, and business intelligence case studies by Omar Rezk.",
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: "/projects/" },
   twitter: {
     card: "summary_large_image",
     title: "Analytics Projects & Case Studies | Omar Rezk",
     description: "Power BI, SQL, Python, and business intelligence case studies by Omar Rezk.",
-    images: ["/images/projects/sales-overview.webp"],
+    images: ["/images/projects/finsight-overview.webp"],
   },
   openGraph: {
     title: "Analytics Projects & Case Studies | Omar Rezk",
     description: "Power BI, SQL, Python, and business intelligence case studies by Omar Rezk.",
     url: "/projects",
-    images: [{ url: "/images/projects/sales-overview.webp", alt: "Sales Intelligence Hub dashboard" }],
+    images: [{ url: "/images/projects/finsight-overview.webp", alt: "FinSight finance dashboard" }],
   },
 };
 
@@ -58,10 +58,10 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Projects"
-        title="Case studies with a clear path from question to insight."
-        description="Explore end-to-end projects across sales, mobility, financial risk, and retail—with real KPIs, reproducible analysis, and interactive Power BI experiences."
+        title="Six case studies, each with the files behind it."
+        description="Finance, supply chain, sales, transport, lending, and retail. Every project states the business question, my role, a supported finding, and links to the notebook, SQL, or Power BI model you can inspect."
       />
-      <section className="section-pad">
+      <section className="pb-16 pt-8 sm:pb-20 sm:pt-10">
         <h2 className="sr-only">Portfolio projects</h2>
         <div className="container-shell">
           <ProjectsGrid projects={projects} />

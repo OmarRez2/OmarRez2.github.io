@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
-
-// Scroll-driven reveal implemented in CSS (.reveal in globals.css); no client JavaScript.
+// Layout wrapper kept for call sites. Content no longer animates on scroll:
+// motion is reserved for interactions (see the motion notes in globals.css).
 export function Reveal({
   children,
   className,
@@ -9,5 +8,5 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  return <div className={cn("reveal", className)}>{children}</div>;
+  return <div className={className}>{children}</div>;
 }
