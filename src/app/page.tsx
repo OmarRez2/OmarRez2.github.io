@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ArrowRight, ArrowUpRight, Code2, Download, Link2, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, CheckCircle2, Download, GraduationCap, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const FLAGSHIP = "finsight-finance-analysis";
+const FEATURED = "finsight-finance-analysis";
 
 const impact = [
   { value: "2+", label: "Years of data & AI experience" },
@@ -27,75 +27,87 @@ const impact = [
   { value: String(projects.length), label: "Case studies with source files" },
 ];
 
+// Current roles, from the CV; shown on the portrait card.
+const nowRoles = [
+  { icon: Briefcase, label: "Now · Al Farouk Educational Services", role: "Marketing Data Analyst" },
+  { icon: GraduationCap, label: "Teaching · eYouth", role: "Data Analysis Instructor" },
+];
+
 export default function Home() {
-  const flagship = projectBySlug(FLAGSHIP)!;
-  const cover = flagship.views[0];
-  const moreWork = projects.filter((project) => project.featured && project.slug !== FLAGSHIP);
+  const featured = projectBySlug(FEATURED)!;
+  const cover = featured.views[0];
+  const moreWork = projects.filter((project) => project.featured && project.slug !== FEATURED);
 
   return (
     <>
-      <section className="relative overflow-hidden pt-24 sm:pt-28" aria-labelledby="hero-title">
-        <div aria-hidden className="hero-grid absolute inset-0 -z-20 opacity-40" />
-        <div className="container-shell grid items-center gap-10 pb-12 pt-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:pb-16 lg:pt-8">
-          <div>
-            <p className="flex items-center gap-3 text-sm text-muted-foreground">
-              <Image src="/images/omar-avatar.webp" alt="" width={44} height={44} className="size-11 rounded-full border border-border object-cover" />
-              <span>
-                <span className="block font-semibold text-foreground">Omar Rezk</span>
-                <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-emerald-500" />Cairo, Egypt · Open to Data &amp; BI roles</span>
-              </span>
+      <section className="relative overflow-hidden pt-20 sm:pt-24" aria-labelledby="hero-title">
+        <div aria-hidden className="hero-grid absolute inset-0 -z-20 opacity-50" />
+        <div aria-hidden className="absolute -left-36 top-24 -z-10 size-96 rounded-full bg-primary/6 blur-3xl" />
+        <div aria-hidden className="absolute -right-36 bottom-0 -z-10 size-[30rem] rounded-full bg-primary/5 blur-3xl" />
+
+        <div className="container-shell grid items-center gap-6 pb-12 pt-4 sm:gap-10 lg:min-h-[calc(88svh-6rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-12">
+          {/* Portrait comes first on phones so the face and the name share the first screen. */}
+          <div className="relative mx-auto w-full max-w-[32rem] lg:order-last lg:ml-auto">
+            <div aria-hidden className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-primary/10 blur-2xl" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border bg-slate-950 shadow-xl sm:aspect-square">
+              <Image
+                src="/images/omar-portrait-suit-v2.webp"
+                alt="Portrait of Omar Rezk"
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 32rem"
+                className="object-cover object-[50%_22%]"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+              <ul className="absolute inset-x-4 bottom-4 hidden grid-cols-2 gap-2 sm:inset-x-6 sm:bottom-6 sm:grid" aria-label="Current roles">
+                {nowRoles.map((item) => (
+                  <li key={item.role} className="rounded-xl border border-white/10 bg-slate-950/75 p-3 text-white backdrop-blur">
+                    <item.icon className="size-5 text-white/80" aria-hidden />
+                    <p className="mt-2 text-xs text-slate-300">{item.label}</p>
+                    <p className="mt-1 text-sm font-semibold">{item.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="relative z-10">
+            <p className="hidden items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3.5 py-2 text-xs font-semibold text-primary sm:inline-flex">
+              <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
+              Open to Data &amp; BI opportunities
             </p>
-            <h1 id="hero-title" className="mt-5 sm:mt-6 text-balance text-[clamp(2.35rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
-              Data Analyst &amp; <span className="text-gradient">Power&nbsp;BI Developer</span>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:mt-7 sm:text-sm sm:tracking-[0.19em]">
+              Data Analyst · BI Analyst · Power BI Developer
+            </p>
+            <h1 id="hero-title" className="mt-3 text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em] sm:mt-4">
+              Omar Rezk
             </h1>
-            <p className="mt-5 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              I clean, model, and explain business data with SQL, Python, and Power BI. Every case study links to the notebook, query, or model behind it.
+            <p className="mt-2 text-balance text-[clamp(1.45rem,2.9vw,2.4rem)] font-semibold leading-tight tracking-[-0.035em] sm:mt-3">
+              Data made clear. <span className="text-gradient">Decisions made better.</span>
             </p>
-            <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3">
-              <Button render={<Link href={`/projects/${flagship.slug}`} />} size="lg" className="h-12 rounded-full px-6 shadow-lg shadow-primary/15">
-                Flagship case study: {flagship.shortTitle} <ArrowRight className="size-4" />
+            <p className="mt-4 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
+              I turn raw data into clear business decisions with Power BI, SQL, and Python. Each case study states the business question and links to the notebook, query, or model behind it.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:gap-3">
+              <Button render={<Link href="/projects" />} size="lg" className="h-12 rounded-full px-4 shadow-lg shadow-primary/15 sm:h-13 sm:px-7">
+                Explore my work <ArrowRight className="size-4" />
               </Button>
-              <Button render={<a href="/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf" download />} variant="outline" size="lg" className="h-12 rounded-full bg-background/60 px-6">
+              <Button render={<a href="/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf" download />} variant="outline" size="lg" className="h-12 rounded-full bg-background/60 px-4 backdrop-blur sm:h-13 sm:px-7">
                 Download CV <Download className="size-4" />
               </Button>
             </div>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-0 text-sm sm:mt-4 sm:gap-x-5" aria-label="Contact">
-              <li><a href="mailto:orezk337@gmail.com" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground/85 underline-offset-4 hover:text-primary hover:underline"><Mail className="size-4 text-primary" aria-hidden />orezk337@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/omar-rezk-70868b211/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground/85 underline-offset-4 hover:text-primary hover:underline"><Link2 className="size-4 text-primary" aria-hidden />LinkedIn</a></li>
-              <li><a href="https://github.com/OmarRez2" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground/85 underline-offset-4 hover:text-primary hover:underline"><Code2 className="size-4 text-primary" aria-hidden />GitHub</a></li>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground sm:mt-9" aria-label="At a glance">
+              {["Cairo, Egypt", "Available remotely", "English & Arabic"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  <CheckCircle2 className="size-4 text-primary" aria-hidden /> {item}
+                </li>
+              ))}
             </ul>
-            <p className="mt-2 max-w-xl text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
-              Now: Marketing Data Analyst at Al Farouk Educational Services and Data Analysis Instructor at eYouth.
-            </p>
           </div>
-
-          <article aria-labelledby="flagship-title" className="overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-2xl shadow-primary/10">
-            <div className="flex items-center justify-between gap-3 border-b border-border/70 px-5 py-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Flagship case study</p>
-              <p className="hidden text-xs text-muted-foreground sm:block">{flagship.scale}</p>
-            </div>
-            <Link href={`/projects/${flagship.slug}`} className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
-              <ViewTransition name={`shot-${flagship.slug}`} share="morph" default="none">
-                <div className="relative bg-muted/40" style={{ aspectRatio: `${cover.width} / ${cover.height}` }}>
-                  <Image src={cover.src} alt={`${flagship.title}: ${cover.label} dashboard`} fill preload sizes="(max-width: 1024px) 100vw, 640px" className="object-contain" />
-                </div>
-              </ViewTransition>
-              <span className="sr-only">Open the {flagship.shortTitle} case study</span>
-            </Link>
-            <div className="p-5 sm:p-6">
-              <h2 id="flagship-title" className="text-xl font-semibold tracking-[-0.025em]">{flagship.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{flagship.question}</p>
-              <p className="mt-4 border-l-2 border-primary pl-3 text-sm font-medium leading-6">{flagship.headline}</p>
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                <Link href={`/projects/${flagship.slug}`} className="inline-flex min-h-11 items-center gap-1.5 text-primary underline-offset-4 hover:underline">Read case study <ArrowRight className="size-4" /></Link>
-                <a href={flagship.evidence[0].href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-foreground/80 underline-offset-4 hover:text-primary hover:underline">Open the cleaning notebook <ArrowUpRight className="size-4" /></a>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
-      <section aria-label="At a glance" className="border-y border-border/70 bg-card/45">
+      <section aria-label="Experience in numbers" className="border-y border-border/70 bg-card/45">
         <dl className="container-shell grid grid-cols-2 divide-x divide-y divide-border/70 sm:grid-cols-4 sm:divide-y-0">
           {impact.map((item) => (
             <div key={item.label} className="flex flex-col-reverse p-5 text-center sm:px-4 sm:py-7">
@@ -106,19 +118,42 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="section-pad">
+      <section id="work" className="section-pad scroll-mt-20">
         <div className="container-shell">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="More case studies"
-              title="One question, one finding, one source to check."
-              description="Each card states the business question and the supported finding. The case study shows my role, the dashboard, and the files behind it."
+              eyebrow="Selected work"
+              title="Analytics built around real decisions."
+              description="Each project starts from a business question and ends with a finding you can check: the dashboard, the definitions, and the files behind it."
             />
             <Button render={<Link href="/projects" />} variant="outline" className="w-fit shrink-0 rounded-full">
               All {projects.length} case studies <ArrowRight className="size-4" />
             </Button>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+          <article aria-labelledby="featured-title" className="mt-10 grid overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-xl shadow-primary/5 lg:grid-cols-[1.3fr_1fr]">
+            <Link href={`/projects/${featured.slug}`} className="flex items-center border-b border-border/70 bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary lg:border-b-0 lg:border-r">
+              <ViewTransition name={`shot-${featured.slug}`} share="morph" default="none">
+                <div className="relative w-full" style={{ aspectRatio: `${cover.width} / ${cover.height}` }}>
+                  <Image src={cover.src} alt={`${featured.title}: ${cover.label} dashboard`} fill sizes="(max-width: 1024px) 100vw, 720px" className="object-contain" />
+                </div>
+              </ViewTransition>
+              <span className="sr-only">Open the {featured.shortTitle} case study</span>
+            </Link>
+            <div className="flex flex-col p-5 sm:p-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Featured · {featured.domain} · Solo project</p>
+              <h3 id="featured-title" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">{featured.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground"><span className="font-semibold text-foreground/80">Question: </span>{featured.question}</p>
+              <p className="mt-4 rounded-xl bg-muted/70 px-3.5 py-3 text-sm leading-6"><span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Finding</span>{featured.headline}</p>
+              <div className="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-5 text-sm font-semibold">
+                <Link href={`/projects/${featured.slug}`} className="inline-flex min-h-11 items-center gap-1.5 text-primary underline-offset-4 hover:underline">Read the case study <ArrowRight className="size-4" aria-hidden /></Link>
+                <a href={cover.src} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-foreground/80 underline-offset-4 hover:text-primary hover:underline">Full-size dashboard <Maximize2 className="size-4" aria-hidden /></a>
+                <a href={featured.evidence[0].href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-foreground/80 underline-offset-4 hover:text-primary hover:underline">Cleaning notebook <ArrowUpRight className="size-4" aria-hidden /></a>
+              </div>
+            </div>
+          </article>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2 md:[&>*:last-child]:col-span-2 xl:grid-cols-3 xl:[&>*:last-child]:col-span-1">
             {moreWork.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
         </div>
@@ -187,11 +222,11 @@ export default function Home() {
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_10%_120%,color-mix(in_srgb,var(--primary)_22%,transparent),transparent_45%)]" />
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Hiring or have a data question?</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Ready to collaborate?</p>
                 <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Bring me the business question. I&apos;ll help make the data answer it.</h2>
               </div>
               <Button render={<Link href="/contact" />} size="lg" className="h-12 w-fit shrink-0 rounded-full bg-white px-7 text-slate-950 hover:bg-slate-100">
-                Contact Omar <ArrowRight className="size-4" />
+                Start a conversation <ArrowRight className="size-4" />
               </Button>
             </div>
           </div>

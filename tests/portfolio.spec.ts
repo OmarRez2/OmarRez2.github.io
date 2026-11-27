@@ -59,7 +59,8 @@ test("static content remains readable without JavaScript", async ({ browser, bas
   await page.goto(`${baseURL}/projects/`);
   await expect(page.locator("main article")).toHaveCount(6);
   await page.goto(`${baseURL}/`);
-  await expect(page.getByRole("link", { name: "Flagship case study: FinSight" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Omar Rezk" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore my work" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navigation without JavaScript" })).toBeVisible();
   await page.goto(`${baseURL}/contact/`);
   await expect(page.getByRole("button", { name: "Open email app" })).toBeDisabled();
@@ -145,22 +146,45 @@ test("not-found response and reduced motion", async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
 });
 
-test("home first screen answers what Omar does, which project proves it, and where to inspect or contact", async ({ page }) => {
+test("home first screen introduces Omar: name, face, role and the main actions", async ({ page }) => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
+    const portrait = page.getByRole("img", { name: "Portrait of Omar Rezk" });
     const inFirstScreen = [
-      page.getByRole("heading", { level: 1, name: /Data Analyst & Power BI Developer/ }),
-      page.getByRole("link", { name: "Flagship case study: FinSight" }),
+      page.getByRole("heading", { level: 1, name: "Omar Rezk" }),
+      portrait,
+      page.getByText("Data Analyst · BI Analyst · Power BI Developer"),
+      page.getByRole("link", { name: "Explore my work" }),
       page.getByRole("link", { name: "Download CV" }),
-      page.getByRole("link", { name: "orezk337@gmail.com" }).first(),
-      page.getByRole("link", { name: "LinkedIn" }).first(),
     ];
-    for (const locator of inFirstScreen) await expect(locator).toBeInViewport();
-    // The flagship's dashboard preview starts on the first screen too.
-    const preview = page.getByRole("img", { name: /FinSight — Finance Analysis: Overview Analysis dashboard/ });
-    expect((await preview.boundingBox())!.y, `${viewport.width}px`).toBeLessThan(viewport.height);
+    for (const locator of inFirstScreen) await expect(locator, `${viewport.width}px`).toBeInViewport({ ratio: 1 });
+    // The portrait is a lead element, not a thumbnail.
+    expect((await portrait.boundingBox())!.width, `${viewport.width}px`).toBeGreaterThanOrEqual(340);
+    // Explore my work is the one filled (primary) button; Download CV is the outlined secondary.
+    await expect(page.getByRole("link", { name: "Explore my work" })).toHaveAttribute("href", /\/projects\/?$/);
+    await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute("download", "");
   }
+});
+
+test("selected work leads to a readable dashboard", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const work = page.locator("#work");
+  await expect(work.getByRole("heading", { level: 3 })).toHaveCount(4);
+  // Each featured project gives a reason to open it: a question and a finding.
+  for (const card of await work.locator("article").all()) {
+    await expect(card.getByText("Question:")).toBeVisible();
+    await expect(card.getByText("Finding", { exact: true })).toBeVisible();
+  }
+  await work.getByRole("link", { name: "Read the case study" }).click();
+  await expect(page).toHaveURL(/\/projects\/finsight-finance-analysis\/?$/);
+  await page.getByRole("button", { name: /^Expand / }).click();
+  const viewer = page.getByRole("dialog", { name: /dashboard viewer/ });
+  await expect(viewer.getByRole("button", { name: "Actual size" })).toHaveAttribute("aria-pressed", "true");
+  const image = viewer.getByTestId("viewer-pane").getByRole("img");
+  await image.evaluate((img: HTMLImageElement) => img.decode());
+  expect(await image.evaluate((img: HTMLImageElement) => img.offsetWidth === img.naturalWidth)).toBe(true);
 });
 
 test("case studies lead with the dashboard, contribution, finding and evidence", async ({ page }) => {
