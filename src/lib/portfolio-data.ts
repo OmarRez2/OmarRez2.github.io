@@ -121,7 +121,7 @@ export const projects: Project[] = [
     eyebrow: "DEPI graduation project · team lead",
     question:
       "Where does Wide World Importers make and lose money across sales, orders, purchasing, and inventory, and which numbers can the business trust?",
-    role: "Analytics & Integration Lead. I built the Power BI semantic model (7 fact and 6 dimension tables, 26 one-directional relationships), ran the controlled ETL integration (31 tables round-tripped, 18 Gold views, 12 source reconciliations), exported the 16 source tables with a data dictionary, and built the public analytics website.",
+    role: "I led the six-person DEPI team, contributed the Python cleaning workflow, integrated the SQL Server warehouse with the team's Power BI report, and built the Meridian web demo. Ahmed Saleh Abdelzaher supplied the adopted warehouse and Power BI report; Samir Magdy Yacoub led KPI design, DAX measures, and report interactions.",
     team: "Six-person DEPI team",
     headline: "Four Halloween mask sizes account for 85.6% of negative recorded profit, while 2015 revenue grew 8.14% and recorded profit 8.58%.",
     scale: "41 months · 663 customers · 12 source tables",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
       { src: "/images/projects/meridian-sales-charts.webp", label: "Revenue, margin and loss", width: 1440, height: 900 },
       { src: "/images/projects/meridian-purchasing.webp", label: "Purchasing", width: 1440, height: 900 },
     ],
-    github: "https://github.com/OmarRez2/meridian-intelligence",
+    github: "https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics",
     liveUrl: "https://omarrez2.github.io/meridian-intelligence/",
     year: "2026",
     featured: true,
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     approach: [
       "Exported the 16 source tables with a full data dictionary and kept an independent cleaning pass as a cross-check.",
       "Ran the controlled ETL integration into the team's layered warehouse: 31 tables round-tripped, 18 Gold views, and 12 reconciliations against the source.",
-      "Built the Power BI semantic model and the public site, which validates its aggregate dataset against the team's SQL benchmarks before showing a single value.",
+      "Integrated the team's warehouse and Power BI report and built the public site, which validates its aggregate dataset against SQL benchmarks before displaying metrics.",
     ],
     outcomes: [
       "Four light-brown Halloween zombie mask sizes account for 274,500 of 320,493.55 in negative recorded profit (85.6%).",
@@ -166,10 +166,10 @@ export const projects: Project[] = [
       "Review the open purchase lines with purchasing. An open quantity alone does not prove late delivery.",
     ],
     buildHighlights: [
-      "Semantic model: 7 fact and 6 dimension tables joined by 26 one-directional relationships.",
+      "Submitted Power BI model: six fact tables with complete, unique fact keys; all 32 relationship endpoint checks found no unmatched nonblank values.",
       "validate.ts rejects malformed, duplicate, or unreconciled data and never falls back to demo values.",
       "Bilingual (English and Arabic, right-to-left) site with light and dark themes, reduced-motion support, and keyboard checks.",
-      "Team deliverable: an 11-page Power BI report with 42 DAX measures reconciled 22/22 against SQL (Power BI and DAX led by a teammate).",
+      "Submitted Power BI report: eight pages and 71 DAX measures. All 213 release-baseline comparisons passed across three filter contexts; seven measures also reconciled independently to CSV calculations.",
     ],
     metrics: [
       { name: "Net revenue", definition: "Quantity × unit price on invoice lines." },
@@ -177,6 +177,8 @@ export const projects: Project[] = [
       { name: "Unpicked units", definition: "Ordered quantity minus picked quantity. Picking is a warehouse event, so it is not a delivery measure." },
     ],
     evidence: [
+      { label: "Power BI release validation", href: gh("wide-world-importers-supply-chain-analytics", "07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md"), shows: "The submitted report, model checks, and independent CSV reconciliation." },
+      { label: "Website source code", href: "https://github.com/OmarRez2/meridian-intelligence", shows: "The separate GitHub repository for the Meridian web demo." },
       { label: "Live Observatory", href: "https://omarrez2.github.io/meridian-intelligence/#/observatory", shows: "Filters, drill-downs and a definition for every metric, on the reconciled dataset." },
       { label: "Team page: my role", href: "https://omarrez2.github.io/meridian-intelligence/#/team", shows: "The six members, their roles, and what each person delivered." },
       { label: "src/data/validate.ts", href: gh("meridian-intelligence", "src/data/validate.ts"), shows: "Schema, reference and coverage checks plus benchmark reconciliation before display." },
@@ -676,7 +678,7 @@ export const skillGroups: SkillGroup[] = [
 export const proofPoints: { skill: string; proof: string; project: string; href: string }[] = [
   { skill: "Data cleaning & auditing", proof: "Notebook removes 68 duplicate rows and flags 9,333 date exceptions", project: FIN, href: "https://github.com/OmarRez2/Power-BI-Finance-Analysis/blob/main/analysis/Finance_Analysis.ipynb" },
   { skill: "SQL KPI layers", proof: "v_kpi_overview defines the success rate across all statuses", project: FIN, href: "https://github.com/OmarRez2/Power-BI-Finance-Analysis/blob/main/analysis/sql/views.sql" },
-  { skill: "Data modeling & ETL", proof: "7 fact + 6 dimension semantic model; 31 tables round-tripped", project: MER, href: "https://omarrez2.github.io/meridian-intelligence/#/team" },
+  { skill: "Data modeling & ETL", proof: "Six fact tables validated in the submitted Power BI model", project: MER, href: gh("wide-world-importers-supply-chain-analytics", "07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md") },
   { skill: "Power BI & DAX", proof: "22 measures with YoY time intelligence, saved as PBIP/TMDL", project: FIN, href: "https://github.com/OmarRez2/Power-BI-Finance-Analysis/tree/main/FINANACE%20ANALYSIS%20PROJECT.SemanticModel" },
   { skill: "Data-quality rules", proof: "Duration and speed checks keep 103,438 valid trips", project: UBR, href: "https://github.com/OmarRez2/Uber/blob/main/Uber_Insights_Queries_SQLServer.sql" },
   { skill: "Python EDA", proof: "Pandas, Matplotlib and Seaborn exploration of 488 orders", project: SAL, href: "https://github.com/OmarRez2/Sales-Intelligence-Hub/blob/main/Sales.ipynb" },
