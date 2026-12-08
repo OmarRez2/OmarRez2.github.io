@@ -121,7 +121,7 @@ export const projects: Project[] = [
     eyebrow: "DEPI graduation project · team lead",
     question:
       "Where does Wide World Importers make and lose money across sales, orders, purchasing, and inventory, and which numbers can the business trust?",
-    role: "I led the six-person DEPI team, contributed the Python cleaning workflow, integrated the SQL Server warehouse with the team's Power BI report, and built the Meridian web demo. Ahmed Saleh Abdelzaher supplied the adopted warehouse and Power BI report; Samir Magdy Yacoub led KPI design, DAX measures, and report interactions.",
+    role: "I led the six-person DEPI team, contributed the Python cleaning workflow, integrated the SQL Server warehouse with the team's Power BI report, and built the Meridian web demo. Ahmed Saleh Abdelzaher supplied the adopted warehouse and Power BI report. The project plan assigned KPI design, DAX measures, and report interactions to Samir Magdy Yacoub.",
     team: "Six-person DEPI team",
     headline: "Four Halloween mask sizes account for 85.6% of negative recorded profit, while 2015 revenue grew 8.14% and recorded profit 8.58%.",
     scale: "41 months · 663 customers · 12 source tables",
