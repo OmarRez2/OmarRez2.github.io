@@ -22,7 +22,8 @@ const FEATURED = "finsight-finance-analysis";
 
 const impact = [
   { value: "2+", label: "Years of data & AI experience" },
-  { value: "190K+", label: "Records analyzed in case studies" },
+  // Verified source/fact rows: WWI 804,296 + FinSight 50,000 + Uber 103,728 + Bank Loan 38,576 + Pizza 48,620 + Sales Hub 1,006 = 1,046,226.
+  { value: "1M+", label: "Data records analyzed across projects" },
   { value: "100+", label: "Learners taught" },
   { value: String(projects.length), label: "Case studies with source files" },
 ];
