@@ -1,271 +1,246 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Design tokens. One idea drives the palette: neutral ink and steel everywhere,
+ * and a single highlight colour that always means "this is the finding" or
+ * "this is the main action". Charts grey out everything except that mark.
+ */
+:root {
+  color-scheme: light;
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #141b2b;
+  --muted: #4c5769;
+  --line: #d3dae4;
+  --link: #2446c8;
+  --context: #7d8ba0;
+  --context-soft: #dde3eb;
+
+  /* The studio band matches the backdrop of the portrait, in both themes. */
+  --studio: #131824;
+  --studio-raised: #1e2738;
+  --studio-text: #eef2f8;
+  --studio-muted: #aeb9ca;
+  --studio-line: #313c51;
+
+  --accent: #f5b82e;
+  --accent-ink: #10151f;
+  --mark: #c47a00;
+}
+:root[data-accent="jade"] { --accent: #3ecf9b; --mark: #0b8459; }
+:root[data-accent="coral"] { --accent: #ff8a73; --mark: #cf4328; }
+:root[data-accent="azure"] { --accent: #6db4ff; --mark: #1f6fd0; }
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #0f1420;
+  --surface: #171e2d;
+  --ink: #e9edf4;
+  --muted: #a7b1c2;
+  --line: #2b3548;
+  --link: #a3b8ff;
+  --context: #64738c;
+  --context-soft: #263042;
+  --mark: var(--accent);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-context: var(--context);
+  --color-context-soft: var(--context-soft);
+  --color-studio: var(--studio);
+  --color-studio-raised: var(--studio-raised);
+  --color-studio-text: var(--studio-text);
+  --color-studio-muted: var(--studio-muted);
+  --color-studio-line: var(--studio-line);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.65);
-  --radius-md: calc(var(--radius) * 0.85);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.35);
-  --radius-2xl: calc(var(--radius) * 1.75);
-  --radius-3xl: calc(var(--radius) * 2.2);
-}
-
-:root {
-  --background: oklch(0.985 0.006 255);
-  --foreground: oklch(0.18 0.03 258);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.03 258);
-  --primary: oklch(0.57 0.20 254);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.014 255);
-  --secondary-foreground: oklch(0.24 0.04 258);
-  --muted: oklch(0.95 0.012 255);
-  --muted-foreground: oklch(0.50 0.035 258);
-  --accent: oklch(0.93 0.03 227);
-  --accent-foreground: oklch(0.30 0.08 251);
-  --destructive: oklch(0.60 0.22 25);
-  --border: oklch(0.90 0.017 255);
-  --input: oklch(0.90 0.017 255);
-  --ring: oklch(0.64 0.18 242);
-  --radius: 0.9rem;
-}
-
-.dark {
-  --background: oklch(0.12 0.025 260);
-  --foreground: oklch(0.97 0.01 250);
-  --card: oklch(0.16 0.032 260);
-  --card-foreground: oklch(0.97 0.01 250);
-  --popover: oklch(0.16 0.032 260);
-  --popover-foreground: oklch(0.97 0.01 250);
-  --primary: oklch(0.71 0.17 235);
-  --primary-foreground: oklch(0.13 0.03 260);
-  --secondary: oklch(0.20 0.035 260);
-  --secondary-foreground: oklch(0.95 0.01 250);
-  --muted: oklch(0.19 0.032 260);
-  --muted-foreground: oklch(0.70 0.03 255);
-  --accent: oklch(0.23 0.052 250);
-  --accent-foreground: oklch(0.93 0.03 225);
-  --destructive: oklch(0.68 0.20 23);
-  --border: oklch(0.98 0.01 250 / 0.11);
-  --input: oklch(0.98 0.01 250 / 0.14);
-  --ring: oklch(0.71 0.17 235);
+  --color-accent-ink: var(--accent-ink);
+  --color-mark: var(--mark);
+  --font-sans: var(--font-mona), "Segoe UI", system-ui, sans-serif;
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  html { scroll-behavior: smooth; scrollbar-gutter: stable; overflow-x: hidden; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-background text-foreground;
-    font-family: "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif;
-    text-rendering: optimizeLegibility;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums;
   }
-  ::selection { background: color-mix(in oklch, var(--primary) 30%, transparent); }
-  a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
-  :where(a, button, input, textarea, summary):focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 4px;
-  }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  button, summary, [role="button"] { cursor: pointer; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .on-studio :focus-visible { outline-color: var(--accent); }
 }
 
 @layer components {
-  .container-shell {
-    width: min(100% - 2rem, 76rem);
+  .shell {
+    width: 100%;
+    max-width: 84rem;
     margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--primary);
-    font-size: 0.75rem;
+
+  /* Type roles. Width is the display voice: wide for names and headings, condensed for data. */
+  .type-hero {
+    font-size: clamp(3.4rem, 1.2rem + 8.6vw, 9.25rem);
+    font-stretch: 118%;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+  .type-page {
+    font-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.6rem);
+    font-stretch: 114%;
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .type-section {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.9rem);
+    font-stretch: 110%;
     font-weight: 700;
-    letter-spacing: 0.18em;
-    line-height: 1.25;
-    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
   }
-  .eyebrow::before {
-    content: "";
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
+  .type-finding {
+    font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.3rem);
+    font-stretch: 104%;
+    font-weight: 650;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
   }
-  .text-gradient {
-    background: linear-gradient(115deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--foreground)));
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+  .type-sub {
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.28;
+    letter-spacing: -0.012em;
   }
-  .glass-surface {
-    border: 1px solid color-mix(in oklch, var(--border) 82%, transparent);
-    background: color-mix(in oklch, var(--card) 82%, transparent);
-    box-shadow: 0 28px 80px -45px color-mix(in oklch, var(--primary) 32%, transparent);
-    backdrop-filter: blur(18px);
+  .type-data {
+    font-stretch: 88%;
+    letter-spacing: 0;
   }
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--border) 45%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--border) 45%, transparent) 1px, transparent 1px);
-    background-size: 54px 54px;
-    mask-image: linear-gradient(to bottom, black 0%, transparent 82%);
+
+  .link {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
-  .ambient-data-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--primary) 45%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--primary) 45%, transparent) 1px, transparent 1px),
-      radial-gradient(circle at 18% 22%, color-mix(in oklch, var(--primary) 55%, transparent) 0 1.5px, transparent 2px),
-      radial-gradient(circle at 78% 65%, color-mix(in oklch, var(--primary) 45%, transparent) 0 1.5px, transparent 2px);
-    background-position: 0 0, 0 0, 0 0, 0 0;
-    background-size: 72px 72px, 72px 72px, 288px 288px, 360px 360px;
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
-    animation: none;
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.4rem;
+    padding: 0.6rem 1.15rem;
+    font-weight: 650;
+    line-height: 1.2;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
   }
-  .motion-shine {
-    position: relative;
-    overflow: hidden;
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: color-mix(in oklab, var(--accent), white 22%); }
+  .btn-quiet { border-color: currentColor; }
+  .btn-quiet:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+
+  .chip-button {
+    min-height: 2.75rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--surface);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
   }
-  .motion-shine::after {
-    content: "";
-    position: absolute;
-    inset: -120% auto -120% -45%;
-    width: 28%;
-    transform: rotate(16deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-    transition: left 800ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-  .motion-shine:hover::after { left: 125%; }
-  .section-pad { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  .chip-button:hover { border-color: var(--ink); }
+  .chip-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
   .skip-link {
     position: fixed;
-    top: 0.75rem;
-    left: 0.75rem;
+    left: 1rem;
+    top: -6rem;
     z-index: 100;
-    transform: translateY(-160%);
-    border-radius: 0.75rem;
-    background: var(--foreground);
-    color: var(--background);
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.75rem 1.1rem;
     font-weight: 700;
-    transition: transform 180ms ease;
   }
-  .skip-link:focus { transform: translateY(0); }
+  .skip-link:focus { top: 1rem; }
+
+  /* The band repeats the soft light of the portrait's own backdrop, then the photo's edges dissolve into it. */
+  .portrait-light { background: radial-gradient(58% 62% at 50% 40%, #2a3447, transparent); }
+  .portrait-fade {
+    mask-image:
+      linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 9%, #000 24%, #000 80%, rgb(0 0 0 / 0.6) 92%, transparent),
+      linear-gradient(to bottom, transparent, #000 22%, #000 76%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* The contact page already makes the footer's offer. */
+  main:has([data-contact-page]) + footer .footer-pitch { display: none; }
+
+  /* Native disclosure used for "View as table" and the team credits. */
+  .disclosure > summary { list-style: none; }
+  .disclosure > summary::-webkit-details-marker { display: none; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .data-table th, .data-table td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.75rem 0.45rem 0; text-align: left; }
+  .data-table td { font-variant-numeric: tabular-nums; }
+  .data-table .num { text-align: right; padding-right: 0; padding-left: 0.75rem; }
+
+  .modal { opacity: 0; transition: opacity 160ms ease-out, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  .modal[open] { opacity: 1; }
+  @starting-style { .modal[open] { opacity: 0; } }
+  .modal::backdrop { background: rgb(6 9 16 / 0.82); }
 }
 
-/*
- * Motion is reserved for interactions it explains. Nothing animates on page
- * load or scroll, so content is readable immediately (and without JavaScript).
- *  1. Opening a project: its preview morphs into the case-study dashboard
- *     (React <ViewTransition> shared element, named shot-<slug>).
- *  2. Filtering projects: cards re-flow with layout animation (framer-motion).
- *  3. Inspecting a dashboard: the viewer scales in; switching report pages
- *     cross-fades the screenshot.
- * With prefers-reduced-motion every one of these resolves instantly.
- */
-:root {
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* 1. Route changes: quick root cross-fade, a morph for the shared preview, fixed header. */
-::view-transition {
-  pointer-events: none;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 180ms;
-}
-::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-out-expo);
-}
-::view-transition-image-pair(.morph) {
-  animation-name: morph-soften;
-}
-@keyframes morph-soften {
-  40% { filter: blur(2px); }
-}
-::view-transition-group(site-header) {
-  animation: none;
-  z-index: 100;
-}
+/* Cross-page motion: the dashboard image travels to its case study; the header stays still. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 10; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
-
-/* 3. Dashboard viewer and report-page swaps. */
-@keyframes swap-in {
-  from { opacity: 0.35; }
-  to { opacity: 1; }
-}
-.view-swap { animation: swap-in 240ms ease-out; }
-
-.viewer-dialog[open] {
-  transition: opacity 220ms ease-out, scale 260ms var(--ease-out-expo), display 260ms allow-discrete, overlay 260ms allow-discrete;
-  opacity: 1;
-  scale: 1;
-}
-@starting-style {
-  .viewer-dialog[open] { opacity: 0; scale: 0.96; }
-}
-.viewer-dialog::backdrop { transition: background-color 220ms ease-out; }
-@starting-style {
-  .viewer-dialog[open]::backdrop { background-color: transparent; }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-card:hover { translate: 0 -3px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
-}
-
-@media print {
-  .view-swap { animation: none !important; }
-}
-
-@keyframes ambient-grid-drift {
-  from { background-position: 0 0, 0 0, 0 0, 0 0; }
-  to { background-position: 72px 36px, 72px 36px, 144px 72px, -180px 90px; }
-}
-
-@media (min-width: 640px) {
-  .container-shell { width: min(100% - 3rem, 76rem); }
-}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 120ms; }
+::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .ambient-data-grid { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  /* Forced colours remove backgrounds, so the selected option needs its own marking. */
+  .chip-button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .bar, .heat-cell, .swatch { forced-color-adjust: none; }
+}
+
+@media print {
+  .site-header { display: none !important; }
+}
+
+/* Browsers without the popover API would otherwise show the appearance panel permanently. */
+@supports not selector(:popover-open) {
+  [popover], [popovertarget] { display: none; }
 }

@@ -2,31 +2,27 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-
-const email = "orezk337@gmail.com";
+import { contact } from "@/lib/profile";
 
 export function CopyEmailButton() {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
-  async function copyEmail() {
+  async function copy() {
     try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(contact.email);
+      setState("copied");
     } catch {
-      window.location.href = `mailto:${email}`;
+      setState("failed");
     }
+    setTimeout(() => setState("idle"), 3000);
   }
 
   return (
-    <button
-      type="button"
-      onClick={copyEmail}
-      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-muted-foreground transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      aria-live="polite"
-    >
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-      {copied ? "Email copied" : "Copy email"}
-    </button>
+    <span className="js-only inline-flex items-center gap-1">
+      <button type="button" onClick={copy} aria-label="Copy email address" className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-current/10">
+        {state === "copied" ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      </button>
+      <span role="status" className="text-[0.95rem]">{state === "copied" ? "Copied" : state === "failed" ? "Select it to copy" : ""}</span>
+    </span>
   );
 }

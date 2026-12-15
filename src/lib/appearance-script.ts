@@ -1,0 +1,2 @@
+/** Runs inline in <head>, before the first paint, so a saved theme never flashes. */
+export const appearanceScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme"),a=localStorage.getItem("omar-portfolio-accent");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");if(/^(jade|coral|azure)$/.test(a||""))d.dataset.accent=a}catch(e){if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}})()`;
