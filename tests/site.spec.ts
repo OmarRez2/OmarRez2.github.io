@@ -324,3 +324,116 @@ test("sitemap lists every page with a trailing slash", async ({ request }) => {
   const paths = [...xml.matchAll(/<loc>https:\/\/omarrez2\.github\.io([^<]*)<\/loc>/g)].map((match) => match[1]);
   expect([...paths].sort()).toEqual([...routes].sort());
 });
+
+test.describe("contact page", () => {
+  const draftPage = async (page: import("@playwright/test").Page) => {
+    await page.goto("/contact/");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    return page.locator("form");
+  };
+
+  test("the form validates, focuses the first problem and clears errors as they are fixed", async ({ page }) => {
+    const form = await draftPage(page);
+    await tap(form.getByRole("button", { name: "Open in my email app" }));
+    for (const message of ["Enter your name.", "Enter an email address like name@company.com.", "Add a subject.", "Write a short message."]) await expect(form.getByText(message)).toBeVisible();
+    await expect(form.getByLabel("Name")).toBeFocused();
+    for (const label of ["Name", "Email", "Subject", "Message"]) await expect(form.getByLabel(label, { exact: true })).toHaveAttribute("aria-invalid", "true");
+    await form.getByLabel("Name").fill("Sam Lee");
+    await expect(form.getByText("Enter your name.")).toHaveCount(0);
+    await expect(form.getByLabel("Name")).not.toHaveAttribute("aria-invalid", "true");
+    await form.getByLabel("Email", { exact: true }).fill("not-an-address");
+    await expect(form.getByText("Enter an email address like name@company.com.")).toBeVisible();
+    await form.getByLabel("Email", { exact: true }).fill("sam@company.com");
+    await expect(form.getByText("Enter an email address like name@company.com.")).toHaveCount(0);
+  });
+
+  test("text typed before the scripts load is kept", async ({ page }) => {
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/*.js", async (route) => { await gate; await route.continue(); });
+    await page.goto("/contact/", { waitUntil: "commit" });
+    const name = page.locator("#contact-name");
+    await name.fill("Sam Lee");
+    release();
+    await tap(page.getByRole("button", { name: "Open in my email app" }));
+    await expect(page.getByText("Add a subject.")).toBeVisible();
+    await expect(name).toHaveValue("Sam Lee");
+    await expect(page.getByText("Enter your name.")).toHaveCount(0);
+  });
+
+  test("choosing a topic fills the subject but never overwrites the visitor's own", async ({ page }) => {
+    const form = await draftPage(page);
+    const subject = form.getByLabel("Subject");
+    await tap(form.getByText("Freelance project", { exact: true }));
+    await expect(form.getByRole("radio", { name: "Freelance project" })).toBeChecked();
+    await expect(subject).toHaveValue("Freelance analytics project");
+    await tap(form.getByText("Full-time role", { exact: true }));
+    await expect(subject).toHaveValue("Role for Omar Rezk");
+    await subject.fill("My own subject");
+    await tap(form.getByText("Collaboration", { exact: true }));
+    await expect(subject).toHaveValue("My own subject");
+  });
+
+  test("Open in my email app builds a mailto link and tells the visitor to press send", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __mailto: string[] };
+      w.__mailto = [];
+      document.addEventListener("click", (event) => {
+        const link = (event.target as Element).closest?.('a[href^="mailto:"]');
+        // The page's own mailto links sit inside <main>; the form appends a temporary link to <body>.
+        if (link && !link.closest("main")) { w.__mailto.push(link.getAttribute("href")!); event.preventDefault(); }
+      }, true);
+    });
+    const form = await draftPage(page);
+    await form.getByLabel("Name").fill("Sam Lee");
+    await form.getByLabel("Email", { exact: true }).fill("sam@company.com");
+    await form.getByLabel("Subject").fill("Role & more");
+    await form.getByLabel("Message").fill("Hello there");
+    await tap(form.getByRole("button", { name: "Open in my email app" }));
+    const [href] = await page.evaluate(() => (window as unknown as { __mailto: string[] }).__mailto);
+    const body = "Hi Omar,\n\nHello there\n\nFrom: Sam Lee\nEmail: sam@company.com";
+    expect(href).toBe(`mailto:orezk337@gmail.com?subject=${encodeURIComponent("Role & more")}&body=${encodeURIComponent(body)}`);
+    await expect(form.getByRole("status")).toContainText("press send there");
+  });
+
+  test("Copy message writes the draft and falls back to selectable text when blocked", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __copied: string[]; __block: boolean };
+      w.__copied = [];
+      w.__block = false;
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text: string) => (w.__block ? Promise.reject(new Error("blocked")) : (w.__copied.push(text), Promise.resolve())) } });
+    });
+    const form = await draftPage(page);
+    await form.getByLabel("Name").fill("Sam Lee");
+    await form.getByLabel("Email", { exact: true }).fill("sam@company.com");
+    await form.getByLabel("Subject").fill("Hello");
+    await form.getByLabel("Message").fill("A short note");
+    await tap(form.getByRole("button", { name: "Copy message" }));
+    await expect(form.getByRole("status")).toContainText("Copied. Paste it into Gmail, Outlook or any other app and send it to orezk337@gmail.com.");
+    expect(await page.evaluate(() => (window as unknown as { __copied: string[] }).__copied[0])).toBe("To: orezk337@gmail.com\nSubject: Hello\n\nHi Omar,\n\nA short note\n\nFrom: Sam Lee\nEmail: sam@company.com");
+    await page.evaluate(() => { (window as unknown as { __block: boolean }).__block = true; });
+    await tap(form.getByRole("button", { name: /^(Copy message|Copied)$/ }));
+    await expect(form.getByRole("status")).toContainText("Copying is blocked here. Select the text below instead.");
+    await expect(form.getByRole("textbox", { name: "Draft email" })).toHaveValue(/^To: orezk337@gmail\.com/);
+  });
+
+  test("every contact destination is present with its exact value", async ({ page }) => {
+    await page.goto("/contact/");
+    const main = page.locator("main");
+    const hrefs = await main.locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+    for (const expected of [
+      "mailto:orezk337@gmail.com",
+      "tel:+201002127404",
+      "https://www.linkedin.com/in/omar-rezk-70868b211/",
+      "https://github.com/OmarRez2",
+      "https://www.kaggle.com/omarrezk",
+      "https://www.facebook.com/profile.php?id=100007444755586",
+      "https://www.instagram.com/3omar_rez2/",
+      "/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf",
+    ]) expect(hrefs, expected).toContain(expected);
+    expect(hrefs.some((href) => href.startsWith("https://wa.me/201002127404"))).toBe(true);
+    await expect(main.getByRole("link", { name: /^My CV/ })).toHaveAttribute("download", "Omar-Rezk-CV.pdf");
+    await expect(main.getByText("+20 100 212 7404")).toHaveCount(2);
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Let’s make your data make sense.");
+  });
+});

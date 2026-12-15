@@ -26,10 +26,33 @@
   --accent: #f5b82e;
   --accent-ink: #10151f;
   --mark: #c47a00;
+
+  /* Contact page colours. Each pair is checked for 3:1 (icons) and 4.5:1 (text) in its own theme. */
+  --contact-blue: #1d5bea;
+  --contact-fill: #1d5bea;
+  --contact-warm: #e8660c;
+  --contact-field: #f5f8fd;
+  --contact-edge: #75839a;
+  --contact-hint: #596579;
+  --contact-error: #b42318;
+  --contact-canvas: linear-gradient(172deg, #f8fafd 0%, #eef4fd 55%, #e3eefc 100%);
+  --contact-wave-a: rgb(29 91 234 / 0.085);
+  --contact-wave-b: rgb(29 91 234 / 0.055);
+  --contact-shadow: 0 1px 2px rgb(20 40 90 / 0.06), 0 12px 24px -8px rgb(20 40 90 / 0.1), 0 40px 80px -24px rgb(20 40 100 / 0.22);
+  --contact-tile: rgb(255 255 255 / 0.72);
+  --brand-whatsapp: #0f8a43;
+  --brand-phone: #0b79b8;
+  --brand-linkedin: #0a66c2;
+  --brand-github: #141b2b;
+  --brand-github-on: #ffffff;
+  --brand-kaggle: #0a7c9c;
+  --topic-orange: #c4570a;
+  --topic-violet: #6d3fd1;
+  --topic-green: #0f8a43;
 }
-:root[data-accent="jade"] { --accent: #3ecf9b; --mark: #0b8459; }
-:root[data-accent="coral"] { --accent: #ff8a73; --mark: #cf4328; }
-:root[data-accent="azure"] { --accent: #6db4ff; --mark: #1f6fd0; }
+:root[data-accent="jade"] { --accent: #3ecf9b; --mark: #0b8459; --contact-warm: #0b8459; }
+:root[data-accent="coral"] { --accent: #ff8a73; --mark: #cf4328; --contact-warm: #cf4328; }
+:root[data-accent="azure"] { --accent: #6db4ff; --mark: #1f6fd0; --contact-warm: #1f6fd0; }
 
 :root.dark {
   color-scheme: dark;
@@ -42,7 +65,30 @@
   --context: #64738c;
   --context-soft: #263042;
   --mark: var(--accent);
+
+  --contact-blue: #6ea8ff;
+  --contact-fill: #2463e6;
+  --contact-warm: #ff9a4d;
+  --contact-field: #0f1626;
+  --contact-edge: #6f7f99;
+  --contact-hint: #9ba8be;
+  --contact-error: #ff9087;
+  --contact-canvas: linear-gradient(200deg, #16223c 0%, #0e1526 38%, #0b111f 100%);
+  --contact-wave-a: rgb(70 130 255 / 0.13);
+  --contact-wave-b: rgb(70 130 255 / 0.08);
+  --contact-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 60px -20px rgb(0 0 0 / 0.6);
+  --contact-tile: rgb(23 30 45 / 0.7);
+  --brand-whatsapp: #3ddc84;
+  --brand-phone: #5cbcf5;
+  --brand-linkedin: #6db3f2;
+  --brand-github: #e9edf4;
+  --brand-github-on: #0c1220;
+  --brand-kaggle: #3cc8ee;
+  --topic-orange: #ff9a4d;
+  --topic-violet: #b9a0ff;
+  --topic-green: #4fd88a;
 }
+:root.dark[data-accent="jade"], :root.dark[data-accent="coral"], :root.dark[data-accent="azure"] { --contact-warm: var(--accent); }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -199,7 +245,190 @@
   }
 
   /* The contact page already makes the footer's offer. */
-  main:has([data-contact-page]) + footer .footer-pitch { display: none; }
+  /* The Contact page already lists every contact method. */
+  main:has([data-contact-page]) + footer > .shell { display: none !important; }
+  main:has([data-contact-page]) + footer > div { border-top: 0; }
+
+
+  /* ---- Contact page ---- */
+  .c-canvas { background: var(--contact-canvas); }
+  .c-wave-a { fill: var(--contact-wave-a); }
+  .c-wave-b { fill: var(--contact-wave-b); }
+
+  .c-mark { color: var(--contact-blue); }
+  .c-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: c-draw 700ms 200ms cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+  .c-draw-2 { animation-delay: 420ms; animation-duration: 520ms; }
+  .c-spark { animation: c-draw 300ms 900ms ease-out backwards; }
+  @keyframes c-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  .c-pill { background: color-mix(in oklab, var(--topic-green) 13%, var(--surface)); }
+  .c-dot { position: relative; background: var(--topic-green); }
+  .c-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--topic-green); animation: c-pulse 2.8s ease-out infinite; }
+  @keyframes c-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+
+  .c-tile {
+    --c: var(--contact-blue);
+    --c-on: #fff;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    background: var(--contact-tile);
+    padding: 0.6rem 0.75rem;
+    box-shadow: 0 1px 2px rgb(20 40 90 / 0.05);
+    transition: background-color 160ms, border-color 160ms, box-shadow 160ms;
+  }
+  .c-tile:hover, .c-tile:has(:focus-visible), .c-tile:focus-visible { background: color-mix(in oklab, var(--c) 10%, var(--surface)); }
+  .c-main { display: flex; min-width: 0; flex: 1; align-items: center; gap: 0.85rem; border-radius: 0.7rem; }
+  .c-ico {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: color-mix(in oklab, var(--c) 16%, transparent);
+    color: var(--c);
+    transition: background-color 160ms, color 160ms;
+  }
+  @media (min-width: 40rem) { .c-ico { width: 2.75rem; height: 2.75rem; } }
+  .c-tile:hover .c-ico, .c-tile:has(:focus-visible) .c-ico, .c-tile:focus-visible .c-ico { background: var(--c); color: var(--c-on); }
+  /* Platform marks sit on their own brand colour, the same in both themes. */
+  .c-logo-whatsapp { --logo: #17994a; }
+  .c-logo-linkedin { --logo: #0a66c2; }
+  .c-logo-github { --logo: var(--brand-github); --logo-on: var(--brand-github-on); }
+  .c-logo-kaggle { --logo: #20beff; --logo-on: #06222c; }
+  .c-logo-kaggle svg { stroke: currentColor; stroke-width: 0.35; }
+  .c-logo-facebook { --logo: #1869e0; }
+  .c-logo-instagram { --logo: linear-gradient(45deg, #dc5a1e, #d62976 48%, #7b2fb0); }
+  .c-ico.c-logo, .c-tile:hover .c-ico.c-logo, .c-tile:focus-visible .c-ico.c-logo { background: var(--logo); color: var(--logo-on, #fff); }
+  .c-ico { transition-property: background-color, color, transform; }
+  .c-tile:hover .c-ico { transform: scale(1.06); }
+  .c-arrow { margin-left: auto; flex: none; opacity: 0.45; transition: transform 160ms, opacity 160ms; }
+  .c-tile:hover .c-arrow, .c-tile:has(:focus-visible) .c-arrow, .c-tile:focus-visible .c-arrow { opacity: 0.9; transform: translate(2px, -2px); }
+  /* Phones: half-width tiles give the arrow's space to the text. */
+  @media (max-width: 39.99rem) {
+    .c-tiles { gap: 0.6rem; }
+    .c-tile { gap: 0.6rem; padding-inline: 0.6rem; }
+    .c-tile:not(.max-sm\:col-span-2) > .c-arrow { display: none; }
+  }
+  /* Small laptops: the two columns are narrow, so the arrows make room for the numbers. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .c-tile { gap: 0.65rem; }
+    .c-tile > .c-arrow { display: none; }
+  }
+  @media (max-width: 23.74rem) { .c-tiles > * { grid-column: 1 / -1; } }
+  .c-tile-lead { padding: 0.8rem 0.85rem; }
+  .c-tile-lead .c-ico { width: 3rem; height: 3rem; }
+  @media (min-width: 40rem) { .c-tile-lead .c-ico { width: 3.25rem; height: 3.25rem; } }
+  .c-tile-cv { --c: var(--contact-warm); border-color: color-mix(in oklab, var(--contact-warm) 55%, transparent); background: color-mix(in oklab, var(--contact-warm) 16%, var(--surface)); }
+  .c-tile-cv:hover, .c-tile-cv:has(:focus-visible), .c-tile-cv:focus-visible { background: color-mix(in oklab, var(--contact-warm) 26%, var(--surface)); }
+  .c-tile-cv .c-ico { background: color-mix(in oklab, var(--contact-warm) 20%, transparent); }
+  .c-tile-cv:hover .c-ico, .c-tile-cv:has(:focus-visible) .c-ico, .c-tile-cv:focus-visible .c-ico { color: #1a1206; }
+  .c-tile-cv .c-arrow { opacity: 0.8; }
+  .c-tile-cv:hover .c-arrow, .c-tile-cv:focus-visible .c-arrow { transform: translateY(2px); }
+
+  .c-copy {
+    display: inline-flex;
+    min-height: 2.75rem;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.7rem;
+    border: 1.5px solid color-mix(in oklab, var(--contact-blue) 45%, transparent);
+    padding: 0 0.8rem;
+    color: var(--contact-blue);
+    font-size: 0.95rem;
+    font-weight: 650;
+    transition: background-color 160ms, color 160ms;
+  }
+  .c-copy:hover { background: color-mix(in oklab, var(--contact-blue) 14%, transparent); }
+
+  .c-social { position: relative; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 999px; background: var(--logo); color: #fff; transition: transform 160ms; }
+  .c-social:hover { transform: translateY(-2px); }
+  .c-tip { pointer-events: none; position: absolute; bottom: calc(100% + 0.5rem); left: 50%; translate: -50% 0; border-radius: 0.4rem; background: var(--ink); color: var(--paper); padding: 0.2rem 0.55rem; font-size: 0.85rem; font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; transition: opacity 160ms; }
+  .c-social:hover .c-tip, .c-social:focus-visible .c-tip { opacity: 1; }
+
+  .c-panel { border: 1px solid color-mix(in oklab, var(--line) 80%, transparent); border-radius: 1.25rem; background: var(--surface); box-shadow: var(--contact-shadow); }
+
+  .c-field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 1.5px solid var(--contact-edge);
+    border-radius: 0.6rem;
+    background: var(--contact-field);
+    padding: 0.6rem 0.85rem;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  .c-field::placeholder { color: var(--contact-hint); opacity: 1; }
+  .c-field:focus, .c-field:focus-visible { border-color: var(--contact-blue); box-shadow: 0 0 0 3px color-mix(in oklab, var(--contact-blue) 28%, transparent); outline: 2px solid transparent; outline-offset: 0; }
+  .c-field[aria-invalid="true"] { border-color: var(--contact-error); }
+  .c-field[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in oklab, var(--contact-error) 28%, transparent); }
+  textarea.c-field { min-height: 9rem; resize: vertical; }
+  .c-error { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.4rem; color: var(--contact-error); font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+
+  .c-chip {
+    --t: var(--contact-blue);
+    position: relative;
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1.5px solid color-mix(in oklab, var(--t) 28%, transparent);
+    border-radius: 0.8rem;
+    background: color-mix(in oklab, var(--t) 8%, var(--surface));
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 160ms, border-color 160ms;
+  }
+  @media (max-width: 39.99rem) { .c-chip { flex-direction: column; align-items: flex-start; gap: 0.3rem; min-height: 4.25rem; } .c-chip .c-chip-check { position: absolute; top: 0.6rem; right: 0.6rem; } }
+  .c-chip:hover { border-color: var(--t); }
+  .c-chip:has(input:checked) { border-color: var(--t); background: color-mix(in oklab, var(--t) 18%, var(--surface)); }
+  .c-chip:has(input:focus-visible) { outline: 3px solid var(--contact-blue); outline-offset: 2px; }
+  .c-chip .c-chip-ico { color: var(--t); flex: none; }
+  .c-chip .c-chip-check { display: none; margin-left: auto; flex: none; color: var(--t); }
+  .c-chip:has(input:checked) .c-chip-check { display: block; }
+
+  .c-primary {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.7rem;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--contact-fill), white 12%), var(--contact-fill));
+    padding: 0.6rem clamp(0.75rem, 4vw, 1.3rem);
+    white-space: nowrap;
+    color: #fff;
+    font-weight: 650;
+    box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--contact-fill) 70%, transparent);
+    transition: filter 160ms, transform 160ms;
+  }
+  .c-primary:hover { filter: brightness(1.08); }
+  .c-second {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1.5px solid var(--contact-edge);
+    border-radius: 0.7rem;
+    padding: 0.6rem 1.3rem;
+    font-weight: 650;
+    transition: background-color 160ms, border-color 160ms;
+  }
+  .c-second:hover { border-color: var(--contact-blue); background: color-mix(in oklab, var(--contact-blue) 10%, transparent); }
 
   /* Native disclosure used for "View as table" and the team credits. */
   .disclosure > summary { list-style: none; }
@@ -234,6 +463,7 @@
   /* Forced colours remove backgrounds, so the selected option needs its own marking. */
   .chip-button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .bar, .heat-cell, .swatch { forced-color-adjust: none; }
+  .c-chip:has(input:checked) { forced-color-adjust: none; border-color: Highlight; background: Canvas; color: CanvasText; border-width: 3px; }
 }
 
 @media print {

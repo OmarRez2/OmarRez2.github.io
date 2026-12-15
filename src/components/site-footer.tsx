@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contact, cv } from "@/lib/profile";
+import { BrandIcon } from "./brand-icons";
 import { CopyEmailButton } from "./copy-email-button";
 
 const external = { target: "_blank", rel: "noreferrer" } as const;
@@ -24,9 +25,9 @@ export function SiteFooter() {
             <li className="flex min-h-11 items-center text-studio-muted">{contact.location}</li>
           </ul>
           <ul className="space-y-1">
-            <li><a href={contact.linkedin} {...external} className="inline-flex min-h-11 items-center underline underline-offset-4">LinkedIn</a></li>
-            <li><a href={contact.github} {...external} className="inline-flex min-h-11 items-center underline underline-offset-4">GitHub</a></li>
-            <li><a href={contact.kaggle} {...external} className="inline-flex min-h-11 items-center underline underline-offset-4">Kaggle</a></li>
+            <li><a href={contact.linkedin} {...external} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><BrandIcon name="linkedin" className="size-4" />LinkedIn</a></li>
+            <li><a href={contact.github} {...external} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><BrandIcon name="github" className="size-4" />GitHub</a></li>
+            <li><a href={contact.kaggle} {...external} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><BrandIcon name="kaggle" className="size-4" />Kaggle</a></li>
             <li><a href={cv.href} download={cv.download} className="inline-flex min-h-11 items-center underline underline-offset-4">CV (PDF)</a></li>
           </ul>
         </div>
@@ -35,8 +36,8 @@ export function SiteFooter() {
         <div className="shell flex flex-wrap items-center justify-between gap-x-8 py-4 text-[0.95rem] text-studio-muted">
           <p className="py-2">© 2026 Omar Rezk</p>
           <ul className="flex flex-wrap gap-x-6">
-            <li><a href={contact.facebook} {...external} className="inline-flex min-h-11 items-center hover:text-studio-text hover:underline">Facebook</a></li>
-            <li><a href={contact.instagram} {...external} className="inline-flex min-h-11 items-center hover:text-studio-text hover:underline">Instagram</a></li>
+            <li><a href={contact.facebook} {...external} className="inline-flex min-h-11 items-center gap-2 hover:text-studio-text hover:underline"><BrandIcon name="facebook" className="size-4" />Facebook</a></li>
+            <li><a href={contact.instagram} {...external} className="inline-flex min-h-11 items-center gap-2 hover:text-studio-text hover:underline"><BrandIcon name="instagram" className="size-4" />Instagram</a></li>
             <li><Link href="/privacy/" className="inline-flex min-h-11 items-center hover:text-studio-text hover:underline">Privacy</Link></li>
           </ul>
         </div>
