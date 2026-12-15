@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "docs/audit/audit-evidence/**",
     ".remember/**",
+    "_local-backups/**",
   ]),
 ]);
 
