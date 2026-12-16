@@ -40,7 +40,7 @@ const facts = [
   { value: "1M+", label: "records analysed across six projects" },
   { value: "100+", label: "learners taught at Almentor" },
   { value: "6", label: "case studies with public source files" },
-  { value: "Team lead", label: "six-member DEPI graduation team" },
+  { value: "Team lead", label: "DEPI graduation project" },
 ];
 
 const proof = [

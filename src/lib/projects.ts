@@ -70,9 +70,9 @@ export const projects: Project[] = [
     chartSource: { label: "Sales_InvoiceLines.csv", href: gh(WWI, "00_Source_Data/CSV_Exports/Sales_InvoiceLines.csv") },
     question: "Where does Wide World Importers make and lose money across sales, orders, purchasing and inventory, and which numbers can the business trust?",
     description: "DEPI graduation project on Microsoft's Wide World Importers sample: a SQL Server warehouse, an eight-page Power BI report and a live web demo, all checked against the same source files.",
-    role: "I led our six-member DEPI graduation team. I contributed the Python cleaning workflow and integrated the SQL Server warehouse with the Power BI report supplied by Ahmed Saleh Abdelzaher. I also consolidated the validation evidence and built Meridian, the web demo.",
+    role: "I led our DEPI graduation team. I contributed the Python cleaning workflow and integrated the SQL Server warehouse with the Power BI report supplied by Ahmed Saleh Abdelzaher. I also consolidated the validation evidence and built Meridian, the web demo.",
     team: {
-      label: "Team lead, six-member DEPI graduation team",
+      label: "Collaborative DEPI graduation project",
       credits: [
         { name: "Omar Rezk", work: "Team lead. Python cleaning workflow, integration of SQL, Python, warehouse and Power BI, validation evidence, documentation, and the web demo." },
         { name: "Ahmed Saleh Abdelzaher", work: "Data engineering. Supplied the adopted SQL Server warehouse and Power BI report, and the original EDA figures." },
