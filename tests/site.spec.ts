@@ -479,3 +479,17 @@ test("experience preserves year-only dates and expands each role", async ({ page
     await expect(role.getByRole("list")).toBeVisible();
   }
 });
+
+test("Power BI tour has a poster and controls without an initial video download", async ({ page }) => {
+  const downloads: string[] = [];
+  page.on("request", (request) => { if (request.url().endsWith(".mp4")) downloads.push(request.url()); });
+  await page.goto(`/projects/${slugs[0]}/`);
+  const video = page.locator("video");
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(video).toHaveAttribute("poster", /wwi-executive-overview.webp$/);
+  await expect(video).toHaveJSProperty("controls", true);
+  await expect(video).toHaveJSProperty("autoplay", false);
+  await tap(page.getByText("Watch Power BI tour"));
+  await expect(video).toBeInViewport();
+  expect(downloads).toEqual([]);
+});

@@ -39,14 +39,14 @@ const facts = [
   { value: "1M+", label: "records analysed across six projects" },
   { value: "100+", label: "learners taught at Almentor" },
   { value: "6", label: "case studies with public source files" },
-  { value: "Team of 6", label: "led from source files to a live demo" },
+  { value: "Team lead", label: "six-member DEPI graduation team" },
 ];
 
 const proof = [
   { skill: "SQL", claim: "Wrote 17 SQL Server queries on 103,728 trips, starting with quality checks", project: "uber-trips-analytics" },
   { skill: "Power BI and DAX", claim: "Built a report with 22 DAX measures and year-on-year comparisons", project: "finsight-finance-analysis" },
   { skill: "Python", claim: "Cleaned 50,069 raw rows in a notebook that records every decision", project: "finsight-finance-analysis" },
-  { skill: "Leading delivery", claim: "Led six people from source files to warehouse, report and web demo", project: "meridian-supply-chain-intelligence" },
+  { skill: "Leading delivery", claim: "Integrated the warehouse and Power BI report and built the Meridian web demo", project: "meridian-supply-chain-intelligence" },
   { skill: "Teaching", claim: "Taught Python to 100+ learners at Almentor, and now teach SQL and Power BI at eYouth", project: null },
 ];
 
@@ -95,7 +95,7 @@ function FlagshipWork({ project }: { project: Project }) {
           <p className="mt-3 max-w-[58ch] text-muted">{project.role}</p>
           <p className="mt-6 flex flex-wrap gap-x-7">
             <Link href={`/projects/${project.slug}/`} className="link inline-flex min-h-11 items-center">Read the case study<span className="sr-only">: {project.title}</span></Link>
-            {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center">Open the live demo</a> : null}
+            {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center">Open the Meridian web demo</a> : null}
           </p>
         </div>
         <FindingChart project={project} />

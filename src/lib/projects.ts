@@ -30,6 +30,8 @@ export type Project = {
   views: ReportView[];
   github: string;
   liveUrl?: string;
+  /** Self-hosted silent walkthrough, separate from the web demo. */
+  recording?: string;
   year: string;
   tech: string[];
   stats: { value: string; label: string }[];
@@ -68,9 +70,9 @@ export const projects: Project[] = [
     chartSource: { label: "Sales_InvoiceLines.csv", href: gh(WWI, "00_Source_Data/CSV_Exports/Sales_InvoiceLines.csv") },
     question: "Where does Wide World Importers make and lose money across sales, orders, purchasing and inventory, and which numbers can the business trust?",
     description: "DEPI graduation project on Microsoft's Wide World Importers sample: a SQL Server warehouse, an eight-page Power BI report and a live web demo, all checked against the same source files.",
-    role: "I led the six-person team. I contributed the Python cleaning workflow, integrated the SQL Server warehouse with the Power BI report, brought the validation evidence together, and built the web demo, called Meridian.",
+    role: "I led our six-member DEPI graduation team. I contributed the Python cleaning workflow and integrated the SQL Server warehouse with the Power BI report supplied by Ahmed Saleh Abdelzaher. I also consolidated the validation evidence and built Meridian, the web demo.",
     team: {
-      label: "Six-person DEPI team, led by Omar",
+      label: "Team lead, six-member DEPI graduation team",
       credits: [
         { name: "Omar Rezk", work: "Team lead. Python cleaning workflow, integration of SQL, Python, warehouse and Power BI, validation evidence, documentation, and the web demo." },
         { name: "Ahmed Saleh Abdelzaher", work: "Data engineering. Supplied the adopted SQL Server warehouse and Power BI report, and the original EDA figures." },
@@ -86,14 +88,15 @@ export const projects: Project[] = [
     reportPages: 8,
     context: "The team moved Wide World Importers data from source exports into a layered SQL Server warehouse, then into a Power BI model and report. With sixteen source files, several workstreams and two outputs, the hard part was getting every output to agree on one set of numbers.",
     views: [
-      { src: "/images/projects/meridian-observatory.webp", label: "Web demo: sales", width: 1440, height: 900 },
-      { src: "/images/projects/meridian-sales-charts.webp", label: "Web demo: revenue and loss", width: 1440, height: 900 },
-      { src: "/images/projects/meridian-purchasing.webp", label: "Web demo: purchasing", width: 1440, height: 900 },
       { src: "/images/projects/wwi-executive-overview.webp", label: "Power BI: executive overview", width: 1426, height: 802, note: ahmedsReport },
       { src: "/images/projects/wwi-sourcing-suppliers.webp", label: "Power BI: suppliers", width: 1426, height: 802, note: ahmedsReport },
       { src: "/images/projects/wwi-semantic-model.webp", label: "Power BI: data model", width: 1812, height: 798, note: ahmedsReport },
+      { src: "/images/projects/meridian-observatory.webp", label: "Web demo: sales", width: 1440, height: 900 },
+      { src: "/images/projects/meridian-sales-charts.webp", label: "Web demo: revenue and loss", width: 1440, height: 900 },
+      { src: "/images/projects/meridian-purchasing.webp", label: "Web demo: purchasing", width: 1440, height: 900 },
     ],
     github: gh(WWI),
+    recording: "/video/wwi-power-bi.mp4",
     liveUrl: "https://omarrez2.github.io/meridian-intelligence/",
     year: "2026",
     tech: ["SQL Server", "T-SQL", "Python", "Pandas", "Power BI", "DAX", "ETL", "Data modeling", "TypeScript", "D3"],

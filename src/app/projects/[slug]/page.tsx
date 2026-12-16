@@ -69,6 +69,7 @@ function Rows({ rows, wide }: { rows: { key: string; term: ReactNode; text: stri
 export default async function ProjectPage({ params }: Props) {
   const project = projectBySlug((await params).slug);
   if (!project) notFound();
+  const navigation = project.recording ? [{ id: "power-bi", label: "Power BI tour" }, ...sections] : sections;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const url = `${siteUrl}/projects/${project.slug}/`;
   const structured = {
@@ -106,7 +107,8 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-5 text-xl leading-snug font-medium">{project.finding}</p>
           <p className="mt-5 max-w-[56ch] text-muted">{project.description}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            {project.liveUrl ? <a href={project.liveUrl} {...external} className="btn btn-primary">Open live demo</a> : null}
+            {project.recording && <a href="#power-bi" className="btn btn-primary">Watch Power BI tour</a>}
+            {project.liveUrl && <a href={project.liveUrl} {...external} className="btn btn-quiet">Meridian web demo</a>}
             <a href={project.github} {...external} className={`btn ${project.liveUrl ? "btn-quiet" : "btn-primary"}`}>View on GitHub</a>
           </div>
         </div>
@@ -127,7 +129,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="shell grid gap-x-16 py-14 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-20">
         <nav aria-label="Case study sections" className="max-lg:hidden">
           <ul className="sticky top-28 border-l border-line">
-            {sections.map((section) => (
+            {navigation.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`} className="-ml-px flex min-h-11 items-center border-l-2 border-transparent pl-4 text-muted hover:border-ink hover:text-ink">{section.label}</a>
               </li>
@@ -136,6 +138,24 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
 
         <div className="min-w-0">
+          {project.recording && (
+            <Section id="power-bi" title="Inside the Power BI report">
+              <figure className="on-studio overflow-hidden rounded-xl bg-studio text-studio-text">
+                <figcaption className="flex flex-wrap justify-between gap-x-4 px-5 py-4 font-semibold">
+                  <span>Supply chain performance</span>
+                  <span className="type-data text-studio-muted">Recorded tour · 1 min · Silent</span>
+                </figcaption>
+                <video className="aspect-video w-full" controls playsInline preload="none" width="1920" height="1080"
+                  poster={project.views[0].src} src={project.recording} aria-label="Recorded Power BI dashboard tour" aria-describedby="tour-description" />
+              </figure>
+              <p id="tour-description" className="mt-5 max-w-[68ch]">
+                The tour filters the executive overview to 2015, then clears the filter to compare all years.
+                It follows purchase orders to Fabrikam and Litware, checks individual items for losses and
+                ends with the relationships between the six fact tables and their shared dimensions.
+              </p>
+              <p className="mt-3 text-base text-muted">{project.views[0].note} <a href={project.recording} className="link">Open MP4</a></p>
+            </Section>
+          )}
           <Section id="finding" title="The finding">
             <div className="max-w-3xl"><FindingChart project={project} /></div>
             {project.chart === "wwi" ? <div className="mt-14 max-w-3xl"><MonthlyRevenueChart source={project.chartSource} /></div> : null}
