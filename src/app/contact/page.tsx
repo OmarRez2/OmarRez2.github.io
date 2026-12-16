@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { ArrowUpRight, Download, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { BrandIcon, type Brand } from "@/components/brand-icons";
-import { ContactForm, PanelPortrait } from "@/components/contact-form";
+import { ContactForm } from "@/components/contact-form";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { pageMetadata } from "@/lib/metadata";
 import { contact, cv } from "@/lib/profile";
@@ -118,7 +118,13 @@ export default function ContactPage() {
 
         <section className="c-panel p-6 sm:p-9 lg:p-7 xl:p-9" aria-labelledby="write-to-me">
           <div className="flex items-center gap-4">
-            <PanelPortrait />
+            <svg aria-hidden viewBox="0 0 60 56" className="c-mark size-14 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <g transform="rotate(-9 28 29)">
+                <rect x="5" y="14" width="42" height="32" rx="7" fill="var(--contact-field)" />
+                <path d="m7 18 16 13q3 2 6 0l16-13" />
+              </g>
+              <path className="c-draw" pathLength="1" stroke="var(--contact-warm)" d="m43 7 2-5m4 9 6-5m-3 11 6-1" />
+            </svg>
             <div>
               <h2 id="write-to-me" className="type-finding">Write to me</h2>
               <p className="js-only text-muted">Pick a topic or just start typing.</p>

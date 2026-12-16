@@ -437,3 +437,19 @@ test.describe("contact page", () => {
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("Let’s make your data make sense.");
   });
 });
+
+test("Home is the current page only at the root on desktop and mobile", async ({ page }) => {
+  await page.goto("/");
+  const desktop = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(desktop.locator("[aria-current]")).toHaveText("Home");
+  await tap(desktop.getByText("Contact"));
+  await expect(desktop.locator("[aria-current]")).toHaveText("Contact");
+  await expect(page.locator(".c-panel img")).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await tap(page.getByRole("button", { name: "Open navigation" }));
+  const mobile = page.getByRole("navigation", { name: "Mobile navigation" });
+  await tap(mobile.getByText("Home"));
+  await expect(page).toHaveURL("/");
+  await tap(page.getByRole("button", { name: "Open navigation" }));
+  await expect(mobile.locator("[aria-current]")).toHaveText("Home");
+});

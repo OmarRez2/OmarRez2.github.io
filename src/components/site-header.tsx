@@ -9,6 +9,7 @@ import { contact, cv } from "@/lib/profile";
 import { AppearanceMenu } from "./appearance-menu";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/projects/", label: "Projects" },
   { href: "/about/", label: "About" },
   { href: "/certificates/", label: "Certificates" },
@@ -18,7 +19,7 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
-  const current = (href: string) => (pathname.startsWith(href.slice(0, -1)) ? ("page" as const) : undefined);
+  const current = (href: string) => (href === "/" ? pathname === "/" : (pathname + "/").startsWith(href)) ? "page" as const : undefined;
 
   // Close the menu when a desktop layout takes over, so focus is never trapped in a hidden dialog.
   useEffect(() => {
@@ -51,7 +52,7 @@ export function SiteHeader() {
 
       <noscript>
         <nav aria-label="Navigation without JavaScript" className="shell flex flex-wrap gap-x-5 pb-3 md:hidden">
-          {links.map((link) => <a key={link.href} href={link.href} className="inline-flex min-h-11 items-center underline">{link.label}</a>)}
+          {links.map((link) => <a key={link.href} href={link.href} aria-current={current(link.href)} className="inline-flex min-h-11 items-center underline aria-[current=page]:text-accent">{link.label}</a>)}
         </nav>
       </noscript>
 

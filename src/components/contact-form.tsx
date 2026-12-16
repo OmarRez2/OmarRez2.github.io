@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import Image from "next/image";
 import { AlertCircle, Briefcase, Check, Copy, GraduationCap, Handshake, Layers, Send } from "lucide-react";
 import { contact } from "@/lib/profile";
 
@@ -173,16 +172,5 @@ export function ContactForm() {
         </div>
       ) : null}
     </form>
-  );
-}
-
-export function PanelPortrait() {
-  return (
-    <span className="relative block size-14 shrink-0">
-      <span className="relative block size-14 overflow-hidden rounded-full bg-studio ring-2 ring-[var(--contact-blue)]/30">
-        <Image src="/images/omar-portrait-suit-v2.webp" alt="" fill sizes="56px" className="origin-[50%_18%] scale-[2.1] object-cover object-[50%_8%]" />
-      </span>
-      <span className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-[var(--surface)] bg-[var(--topic-green)]" />
-    </span>
   );
 }
