@@ -8,10 +8,14 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: process.env.TEST_BASE_URL || "http://127.0.0.1:4173",
-    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
+  // CI installs Chromium only. `npm run test:browsers` adds Firefox and WebKit.
+  projects: [
+    { name: "chromium", use: { browserName: "chromium", launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } } },
+    ...(process.env.ALL_BROWSERS ? (["firefox", "webkit"] as const).map((browserName) => ({ name: browserName, use: { browserName } })) : []),
+  ],
   webServer: process.env.TEST_BASE_URL ? undefined : {
     command: "node scripts/serve-export.mjs",
     url: "http://127.0.0.1:4173",

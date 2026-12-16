@@ -3,9 +3,13 @@
 # dependencies
 /node_modules
 /.tools/
+/_local-backups/
 /START-PORTFOLIO.cmd
 /AGENTS.md
 /CLAUDE.md
+/.claude/
+/.agents/
+/docs/HANDOFF.md
 /.pnp
 .pnp.*
 .yarn/*

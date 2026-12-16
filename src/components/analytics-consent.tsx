@@ -38,32 +38,41 @@ function choose(value: "allowed" | "denied") {
 
 export function AnalyticsPreferences() {
   const choice = useSyncExternalStore(subscribe, snapshot, () => null);
-  return <div className="mt-5 space-y-3">
-    <p role="status">Analytics: {choice === "allowed" ? "allowed" : "off"}.</p>
-    <div className="flex flex-wrap gap-3">
-      <button type="button" onClick={() => choose("allowed")} className="rounded-xl border border-border px-4 py-3">Allow analytics</button>
-      <button type="button" onClick={() => choose("denied")} className="rounded-xl border border-border px-4 py-3">Turn analytics off</button>
+  return (
+    <div className="mt-5 space-y-3">
+      <p role="status">Analytics: {choice === "allowed" ? "allowed" : "off"}.</p>
+      <div className="js-only flex flex-wrap gap-3">
+        <button type="button" onClick={() => choose("allowed")} className="chip-button">Allow analytics</button>
+        <button type="button" onClick={() => choose("denied")} className="chip-button">Turn analytics off</button>
+      </div>
     </div>
-  </div>;
+  );
 }
 
+/** Sits in the page flow after the footer, so it never covers content. */
 export function AnalyticsConsent({ measurementId }: { measurementId: string }) {
-  const choice = useSyncExternalStore(subscribe, snapshot, () => null);
-  if (choice === "allowed") return <>
-    <Script id="analytics-setup" strategy="afterInteractive">{`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', ${JSON.stringify(measurementId)});
-    `}</Script>
-    <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" />
-  </>;
-  if (choice === "denied") return null;
-  return <aside aria-label="Analytics choice" className="relative z-20 border-t border-border bg-card px-6 py-5">
-    <div className="container-shell flex flex-wrap items-center gap-4 pb-14 sm:pb-0">
-      <p className="max-w-xl text-sm leading-6">Optional Google Analytics helps understand visits and popular projects. It stays off unless you allow it. <Link href="/privacy" className="underline">Privacy & choices</Link></p>
-      <button type="button" onClick={() => choose("allowed")} className="rounded-xl border border-border px-4 py-3 text-sm">Allow analytics</button>
-      <button type="button" onClick={() => choose("denied")} className="rounded-xl border border-border px-4 py-3 text-sm">Decline</button>
-    </div>
-  </aside>;
+  const choice = useSyncExternalStore(subscribe, snapshot, () => "pending");
+  if (choice === "allowed") return (
+    <>
+      <Script id="analytics-setup" strategy="afterInteractive">{`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', ${JSON.stringify(measurementId)});
+      `}</Script>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" />
+    </>
+  );
+  if (choice !== null) return null;
+  return (
+    <aside aria-label="Analytics choice" className="border-t border-line bg-surface">
+      <div className="shell flex flex-wrap items-center gap-4 py-5">
+        <p className="max-w-[60ch] flex-1 basis-80 text-[0.95rem] leading-snug">Optional Google Analytics shows Omar which projects people read. It stays off unless you allow it. <Link href="/privacy/" className="link">Privacy choices</Link></p>
+        <div className="flex gap-3">
+          <button type="button" onClick={() => choose("allowed")} className="chip-button">Allow analytics</button>
+          <button type="button" onClick={() => choose("denied")} className="chip-button">Decline</button>
+        </div>
+      </div>
+    </aside>
+  );
 }
