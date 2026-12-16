@@ -486,7 +486,7 @@ test("Power BI tour has a poster and controls without an initial video download"
   await page.goto(`/projects/${slugs[0]}/`);
   const video = page.locator("video");
   await expect(video).toHaveAttribute("preload", "none");
-  await expect(video).toHaveAttribute("poster", /wwi-executive-overview.webp$/);
+  await expect(video).toHaveAttribute("poster", "/images/projects/wwi-tour.webp");
   await expect(video).toHaveJSProperty("controls", true);
   await expect(video).toHaveJSProperty("autoplay", false);
   await tap(page.getByText("Watch Power BI tour"));

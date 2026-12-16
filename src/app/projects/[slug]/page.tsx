@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: Props) {
                   <span className="type-data text-studio-muted">Recorded tour · 1 min · Silent</span>
                 </figcaption>
                 <video className="aspect-video w-full" controls playsInline preload="none" width="1920" height="1080"
-                  poster={project.views[0].src} src={project.recording} aria-label="Recorded Power BI dashboard tour" aria-describedby="tour-description" />
+                  poster="/images/projects/wwi-tour.webp" src={project.recording} aria-label="Recorded Power BI dashboard tour" aria-describedby="tour-description" />
               </figure>
               <p id="tour-description" className="mt-5 max-w-[68ch]">
                 The tour filters the executive overview to 2015, then clears the filter to compare all years.

@@ -37,13 +37,15 @@ export function CertificateList({ groups }: { groups: { name: string; items: Cer
           <li key={item.title} className={`credential relative flex flex-col rounded-xl border p-5 ${item.image ? "border-line bg-surface" : "on-studio border-studio bg-studio text-studio-text"}`}>
             {item.image ? (
               <>
-                <a href={item.image.original} aria-haspopup="dialog" aria-label={`View ${item.title} certificate`} onClick={(event) => view(event, item)} className="group mb-5 block after:absolute after:inset-0">
+                <a href={item.image.original} aria-haspopup="dialog" aria-label={`View ${item.title} certificate`} onClick={(event) => view(event, item)} className="block after:absolute after:inset-0">
                   <span className="relative block aspect-[1.42]">
                     <Image src={item.image.src} alt="" fill sizes="(min-width: 1024px) 390px, (min-width: 640px) 46vw, 92vw" className="object-contain" />
-                    <span className="absolute right-1 bottom-1 grid size-10 place-items-center rounded-full bg-studio text-studio-text group-hover:bg-accent group-hover:text-accent-ink"><Maximize2 size={17} aria-hidden /></span>
                   </span>
                 </a>
-                <p className="type-data text-[0.95rem] text-muted">{item.group} · {item.date}</p>
+                <p className="type-data mt-3 flex min-h-9 items-center justify-between gap-2 text-[0.95rem] text-muted">
+                  {item.group} · {item.date}
+                  <Maximize2 className="shrink-0 text-link" size={18} aria-hidden />
+                </p>
                 <h2 className="type-sub mt-1">{item.title}</h2>
                 <p className="mt-2 text-base leading-snug text-muted">{item.issuer}</p>
               </>
