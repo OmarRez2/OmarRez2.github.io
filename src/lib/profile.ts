@@ -126,6 +126,7 @@ export type Certificate = {
   date: string;
   detail: string;
   group: "Data and AI" | "Development" | "Recognition";
+  project?: string;
   image?: { src: string; original: string; width: number; height: number };
 };
 
@@ -141,6 +142,7 @@ export const certificates: Certificate[] = [
     title: "Professional Data Analyst Track",
     issuer: "Digital Egypt Pioneers Initiative (DEPI), Ministry of Communications and Information Technology",
     date: "Completed 2026",
+    project: "meridian-supply-chain-intelligence",
     detail: "214 hours: 160 of technical training in Python, SQL, Excel and Power BI, 36 of soft skills and freelancing, and 18 of English. Wide World Importers was my team's graduation project.",
     group: "Data and AI",
   },

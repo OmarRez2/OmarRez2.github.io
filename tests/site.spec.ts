@@ -453,3 +453,18 @@ test("Home is the current page only at the root on desktop and mobile", async ({
   await tap(page.getByRole("button", { name: "Open navigation" }));
   await expect(mobile.locator("[aria-current]")).toHaveText("Home");
 });
+
+test("credential filters separate training from original scans", async ({ page }) => {
+  await page.goto("/certificates/");
+  const scans = page.getByRole("link", { name: /^View .* certificate$/ });
+  await expect(scans).toHaveCount(8);
+  const training = page.getByRole("link", { name: "Graduation project" });
+  await expect(training).toBeVisible();
+  await tap(page.getByRole("button", { name: "Development" }));
+  await expect(scans).toHaveCount(2);
+  await expect(training).toHaveCount(0);
+  await tap(scans.first());
+  await expect(page.getByRole("link", { name: "Open the original scan" })).toHaveAttribute("href", /iti-python-web-development.jpg$/);
+  await page.keyboard.press("Escape");
+  await expect(scans.first()).toBeFocused();
+});

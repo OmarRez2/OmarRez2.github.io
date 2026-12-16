@@ -15,10 +15,10 @@ const groups = (["Data and AI", "Development", "Recognition"] as const).map((nam
 
 export default function CertificatesPage() {
   return (
-    <div className="shell pt-14 pb-20 lg:pt-20 lg:pb-28">
-      <header className="pb-14">
-        <h1 className="type-page max-w-[16ch]">Certificates and training</h1>
-        <p className="mt-5 max-w-[62ch] text-lg text-muted">Select an image to open the certificate. My middle name appears as both Sophy and Sobhy, two spellings of the same Arabic name.</p>
+    <div className="shell pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <header className="pb-6">
+        <h1 className="type-page">Certificates and training</h1>
+        <p className="mt-5 max-w-[62ch] text-lg text-muted">Select a certificate to see the details and open the original scan.</p>
       </header>
       <CertificateList groups={groups} />
     </div>
