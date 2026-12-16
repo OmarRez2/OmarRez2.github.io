@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Kpi } from "@/components/kpi";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -120,7 +121,7 @@ export default async function ProjectPage({ params }: Props) {
           {project.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 max-w-[24ch] text-[0.95rem] leading-snug text-muted">{stat.label}</dt>
-              <dd className="type-data text-[1.75rem] leading-tight font-bold sm:text-3xl">{stat.value}</dd>
+              <dd className="type-data text-[1.75rem] leading-tight font-bold sm:text-3xl"><Kpi value={stat.value} /></dd>
             </div>
           ))}
         </dl>

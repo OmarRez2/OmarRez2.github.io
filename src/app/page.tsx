@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Kpi } from "@/components/kpi";
 import Link from "next/link";
 import { CareerTimeline } from "@/components/career-timeline";
 import { FindingChart } from "@/components/finding-chart";
@@ -63,7 +64,7 @@ function Hero() {
         <div className="relative z-10 -mt-14 pb-10 lg:mt-0 lg:flex lg:min-h-[min(40rem,calc(100svh-12.5rem))] lg:flex-col lg:justify-center lg:py-14">
           <h1 className="type-hero max-w-[6ch]">Omar Rezk</h1>
           <p className="mt-5 text-balance text-lg font-medium text-studio-muted sm:text-xl lg:mt-7">{roles}</p>
-          <p className="type-finding mt-3 max-w-[19ch]">Data made clear. Decisions made better.</p>
+          <p className="type-finding mt-3 max-w-[19ch]">Data made clear. <span className="hero-type">Decisions made better.</span></p>
           <div className="mt-7 flex flex-wrap gap-3 lg:mt-9">
             <Link href="/projects/" className="btn btn-primary">Explore my work</Link>
             <a href={cv.href} download={cv.download} className="btn btn-quiet">Download CV</a>
@@ -75,7 +76,7 @@ function Hero() {
           {facts.map((fact) => (
             <div key={fact.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 max-w-[24ch] text-[0.95rem] leading-snug text-studio-muted">{fact.label}</dt>
-              <dd className="type-data text-3xl font-bold">{fact.value}</dd>
+              <dd className="type-data text-3xl font-bold"><Kpi value={fact.value} /></dd>
             </div>
           ))}
         </dl>

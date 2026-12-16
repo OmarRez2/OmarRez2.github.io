@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { SiteFooter } from "@/components/site-footer";
+import { PageMotion } from "@/components/page-motion";
 import { SiteHeader } from "@/components/site-header";
 import { appearanceScript } from "@/lib/appearance-script";
 import { siteUrl } from "@/lib/profile";
@@ -25,7 +26,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={mona.variable} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
         <noscript><style>{".js-only{display:none!important}"}</style></noscript>
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="overflow-clip outline-none">{children}</main>
+        <PageMotion />
         <SiteFooter />
         {gaMeasurementId ? <AnalyticsConsent measurementId={gaMeasurementId} /> : null}
       </body>

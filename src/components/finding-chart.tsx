@@ -104,7 +104,7 @@ function LedgerChart(props: Pick<Project, "chartTitle" | "chartSource">) {
           </div>
         ))}
       </dl>
-      <div className="mt-4 flex h-12 gap-0.5" role="img" aria-label={`${share.toFixed(1)}% of kept transactions are flagged because they are dated before registration`}>
+      <div className="bar-stack mt-4 flex h-12 gap-0.5" role="img" aria-label={`${share.toFixed(1)}% of kept transactions are flagged because they are dated before registration`}>
         <span className="bar rounded-l bg-mark" style={{ width: `${share}%` }} />
         <span className="bar flex-1 rounded-r bg-context-soft" />
       </div>

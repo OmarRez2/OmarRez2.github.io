@@ -493,3 +493,20 @@ test("Power BI tour has a poster and controls without an initial video download"
   await expect(video).toBeInViewport();
   expect(downloads).toEqual([]);
 });
+
+test("motion enhances the static figures and stops on a reduced motion change", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const kpi = page.locator(".kpi").first();
+  await kpi.scrollIntoViewIfNeeded();
+  await expect(kpi).toHaveClass(/entered/);
+  await expect(kpi.locator(".kpi-value")).toHaveText("100+");
+  await expect(kpi.locator(".kpi-roll")).toBeHidden();
+  const bar = page.locator("#work .bar").first();
+  await bar.scrollIntoViewIfNeeded();
+  await expect(bar).toHaveCSS("animation-name", "bar-in");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(bar).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-type")).toHaveCSS("animation-name", "none");
+  await expect(kpi).not.toHaveClass(/entered/);
+});

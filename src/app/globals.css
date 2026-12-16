@@ -263,7 +263,7 @@
 
   .c-pill { background: color-mix(in oklab, var(--topic-green) 13%, var(--surface)); }
   .c-dot { position: relative; background: var(--topic-green); }
-  .c-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--topic-green); animation: c-pulse 2.8s ease-out infinite; }
+  .c-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--topic-green); animation: c-pulse 2.8s ease-out; }
   @keyframes c-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
 
   .c-tile {
@@ -455,7 +455,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-delay: 0s !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
@@ -499,3 +499,53 @@
   background: var(--surface);
 }
 .career-step:has(details[open])::after { background: var(--mark); border-color: var(--mark); }
+
+/* Every effect starts from server-rendered content and ends at its natural size. */
+.hero-type { display: block; width: fit-content; }
+.kpi { position: relative; display: inline-block; }
+.kpi-roll { display: none; }
+.showcase a::after { z-index: 1; }
+.credential:has(:focus-visible), .showcase:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 5px; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --settle: cubic-bezier(.2,.72,.22,1); --enter: 380ms var(--settle); }
+  .hero-type { animation: type-line 820ms steps(22) 120ms backwards; }
+  @keyframes type-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  :is(.credential, .showcase, .career-step, #work article).entered,
+  .career-step details[open] ul { animation: arrive var(--enter) backwards; }
+  :is(.credential, .showcase).entered:nth-child(even) { animation-delay: 45ms; }
+  .credential.entered:nth-child(3n) { animation-delay: 85ms; }
+  @keyframes arrive { from { opacity: .68; translate: 0 9px; } }
+  figure.entered :is(.bar, .bar-stack) { transform-origin: left; animation: bar-in 520ms var(--settle); }
+  figure.entered .bar-stack .bar { animation: none; }
+  figure.entered .bar.rounded-t { transform-origin: bottom; animation-name: column-in; }
+  @keyframes bar-in { from { transform: scaleX(0); } }
+  @keyframes column-in { from { transform: scaleY(0); } }
+
+  .kpi.entered .kpi-roll {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    animation: roll-out 420ms step-end forwards;
+  }
+  .kpi-roll span { display: block; height: 100%; animation: count-up 420ms var(--settle) forwards; }
+  .kpi.entered .kpi-value { animation: show-value 420ms step-end; }
+  @keyframes count-up { to { transform: translateY(-500%); } }
+  @keyframes roll-out { to { visibility: hidden; } }
+  @keyframes show-value { from { opacity: 0; } to { opacity: 1; } }
+
+  :is(.credential, .showcase) img, .showcase svg, .btn, .btn svg, .chip-button {
+    transition: transform 220ms var(--settle), background-color 160ms, color 160ms, border-color 160ms;
+  }
+  @media (hover: hover) {
+    .showcase:hover img { transform: scale(1.025); }
+    .credential:hover img, .btn:hover { transform: translateY(-3px); }
+    .showcase:hover svg { transform: translate(3px,-3px); }
+    .btn:hover svg { transform: translateX(2px); }
+  }
+  .btn:active, .chip-button:active { transform: scale(.98); }
+  ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: var(--settle); }
+}
