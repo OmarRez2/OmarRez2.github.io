@@ -468,3 +468,14 @@ test("credential filters separate training from original scans", async ({ page }
   await page.keyboard.press("Escape");
   await expect(scans.first()).toBeFocused();
 });
+
+test("experience preserves year-only dates and expands each role", async ({ page }) => {
+  await page.goto("/about/#experience");
+  const roles = page.locator("#experience article");
+  await expect(roles).toHaveCount(5);
+  await expect(page.locator("#experience li.career-step").filter({ hasText: "2023 to 2026" })).toHaveCount(2);
+  for (const role of await roles.all()) {
+    await tap(role.locator("summary"));
+    await expect(role.getByRole("list")).toBeVisible();
+  }
+});

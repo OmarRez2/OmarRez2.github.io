@@ -20,25 +20,16 @@ export const cv = { href: "/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf", download:
 
 export const roles = "Data Analyst, BI Analyst and Power BI Developer";
 
-/**
- * `start` and `end` are decimal years for the timeline. Entries known only by
- * year span the whole year and set `yearOnly`, which the chart states.
- */
 export type Experience = {
   role: string;
   company: string;
   companyUrl?: string;
   period: string;
-  start: number;
-  end: number | null;
-  yearOnly?: boolean;
   location?: string;
   track: "Analytics" | "Teaching" | "AI evaluation";
   summary: string;
   highlights: string[];
 };
-
-const month = (year: number, m: number) => year + (m - 1) / 12;
 
 export const experiences: Experience[] = [
   {
@@ -46,8 +37,6 @@ export const experiences: Experience[] = [
     company: "Al Farouk Educational Services",
     companyUrl: "https://www.linkedin.com/company/al-faroukedu/",
     period: "Sep 2026 to present",
-    start: month(2026, 9),
-    end: null,
     track: "Analytics",
     summary: "I analyse how educational course launches perform and turn campaign data into recommendations for the marketing team.",
     highlights: [
@@ -60,8 +49,6 @@ export const experiences: Experience[] = [
     role: "Data Analysis Instructor",
     company: "eYouth",
     period: "Apr 2026 to present",
-    start: month(2026, 4),
-    end: null,
     location: "Cairo, Egypt",
     track: "Teaching",
     summary: "I teach data cleaning, exploratory analysis, SQL, Power BI, KPI reporting and dashboard development through hands-on projects.",
@@ -74,8 +61,6 @@ export const experiences: Experience[] = [
     role: "Programming Instructor",
     company: "Almentor",
     period: "Oct 2023 to Aug 2025",
-    start: month(2023, 10),
-    end: month(2025, 9),
     location: "Cairo, Egypt",
     track: "Teaching",
     summary: "I taught Python, data science, AI fundamentals and analytical problem-solving to more than 100 learners through the DECI Initiative.",
@@ -88,9 +73,6 @@ export const experiences: Experience[] = [
     role: "AI Model Trainer",
     company: "Alignerr",
     period: "2023 to 2026",
-    start: 2023,
-    end: 2027,
-    yearOnly: true,
     location: "Remote",
     track: "AI evaluation",
     summary: "I evaluated model outputs for accuracy, reasoning quality, instruction following and consistency across coding and NLP tasks.",
@@ -103,9 +85,6 @@ export const experiences: Experience[] = [
     role: "AI Model Trainer",
     company: "Outlier",
     period: "2023 to 2026",
-    start: 2023,
-    end: 2027,
-    yearOnly: true,
     location: "Remote",
     track: "AI evaluation",
     summary: "I reviewed AI-generated responses through prompt testing, comparison and structured feedback.",

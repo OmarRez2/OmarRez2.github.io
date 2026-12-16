@@ -474,3 +474,28 @@
 @supports not selector(:popover-open) {
   [popover], [popovertarget] { display: none; }
 }
+
+.career-step { --rail: 0.45rem; }
+@media (min-width: 48rem) { .career-step { --rail: 11.8rem; } }
+.career-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  left: var(--rail);
+  width: 1px;
+  height: 100%;
+  background: var(--line);
+}
+.career-step::after {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  left: var(--rail);
+  translate: -50% -50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 3px solid var(--muted);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.career-step:has(details[open])::after { background: var(--mark); border-color: var(--mark); }
