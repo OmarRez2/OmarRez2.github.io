@@ -6,7 +6,7 @@ Six case studies on public datasets. Each one opens with its finding, shows the 
 
 | Case study | Data | Tools |
 |---|---|---|
-| Wide World Importers Supply Chain Analytics (six-person team) | 228,265 invoice lines | SQL Server, Python, Power BI |
+| Wide World Importers Supply Chain Analytics (DEPI team project led by Omar) | 228,265 invoice lines | SQL Server, Python, Power BI |
 | FinSight Finance Analysis | 50,000 transactions | Python, SQLite, Power BI |
 | Uber Trips Analytics | 103,728 trips | SQL Server, Python, Power BI |
 | Bank Loan Portfolio Analysis | 38,576 loans | SQL Server, Power BI |
@@ -36,6 +36,16 @@ npm run dev            # http://localhost:3000
 On the prepared Windows copy, `START-PORTFOLIO.cmd` starts the production build (`npm run build` first).
 
 ## Check a change
+
+Credit collaborators and describe individual contributions. Never publish a team identifier or headcount in the portfolio, metadata, documentation or CV. Keep original evidence intact and review text inside images and recordings manually.
+
+Builds use Python 3.12+ with PyMuPDF to read the public CV. This check runs before and after compilation. CI also validates the final Pages artifact before upload.
+
+```bash
+python -m pip install "PyMuPDF>=1.26,<3"
+npm run test:content
+npm run check:content
+```
 
 The tests run against the static export, so build it first.
 
