@@ -92,7 +92,12 @@ test("static content and navigation work without JavaScript", async ({ browser, 
     await expect(page.locator("button:visible"), route).toHaveCount(0);
   }
   await page.goto(`${baseURL}/certificates/`);
-  for (const scan of await page.getByRole("link", { name: /^View .* certificate$/ }).all()) await expect(scan).toHaveAttribute("href", /^\/images\/certificates\/.+\.jpe?g$/);
+  const originals = page.getByRole("link", { name: /^View .* certificate$/ });
+  await expect(originals).toHaveCount(9);
+  const scans = originals.and(page.locator('a:not([href$=".pdf"])'));
+  await expect(scans).toHaveCount(8);
+  for (const scan of await scans.all()) await expect(scan).toHaveAttribute("href", /^\/images\/certificates\/.+\.jpe?g$/);
+  await expect(page.locator("#eyouth-deci-2026 a")).toHaveAttribute("href", "/images/certificates/eyouth-deci-2026.pdf");
   await page.goto(`${baseURL}/projects/`);
   await expect(page.locator("main article")).toHaveCount(6);
   await expect(page.getByRole("navigation", { name: "Navigation without JavaScript" })).toBeVisible();
@@ -510,7 +515,7 @@ test("Home is the current page only at the root on desktop and mobile", async ({
 test("credential filters separate training from original scans", async ({ page }) => {
   await page.goto("/certificates/");
   const scans = page.getByRole("link", { name: /^View .* certificate$/ });
-  await expect(scans).toHaveCount(8);
+  await expect(scans).toHaveCount(9);
   const training = page.getByRole("link", { name: "Graduation project" });
   await expect(training).toBeVisible();
   await tap(page.getByRole("button", { name: "Development" }));
@@ -520,6 +525,42 @@ test("credential filters separate training from original scans", async ({ page }
   await expect(page.getByRole("link", { name: "Open the original scan" })).toHaveAttribute("href", /iti-python-web-development.jpg$/);
   await page.keyboard.press("Escape");
   await expect(scans.first()).toBeFocused();
+});
+
+test("eYouth impact links teaching to DECI recognition and the original PDF", async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const report = "https://eyouth-impact-2026.pages.dev/r/Qvo5bHHDEc7wt_v1";
+  await page.goto("/");
+  await tap(page.getByRole("link", { name: "Teaching at eYouth" }));
+  const experience = page.locator("#eyouth");
+  await expect(experience).toBeInViewport();
+  const dates = experience.getByText("Apr 2026 to present", { exact: false });
+  await expect(dates).toBeInViewport();
+  await expect.poll(async () => (await dates.boundingBox())!.y)
+    .toBeGreaterThanOrEqual((await page.locator(".site-header").boundingBox())!.height);
+  await expect(experience.getByRole("heading", { name: "Data Analysis Instructor" })).toBeVisible();
+  await expect(experience.locator("dd")).toHaveText(["168", "26", "4.73/5"], { useInnerText: true });
+  await expect(experience.locator(".kpi-roll").first()).toBeHidden();
+  await expect(experience.getByRole("link", { name: /impact report/ })).toHaveAttribute("href", report);
+  await tap(experience.getByRole("link", { name: "Certificate of Appreciation" }));
+  const card = page.locator("#eyouth-deci-2026");
+  await expect(card).toBeInViewport();
+  await tap(page.getByRole("button", { name: "Recognition" }));
+  await expect(page.locator(".credential")).toHaveCount(3);
+  await expect(card).toContainText("19 December 2026");
+  await tap(card.getByRole("link"));
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("EY-DECI26-0022");
+  await expect(dialog.getByRole("link", { name: /impact report/ })).toHaveAttribute("href", report);
+  const pdf = "/images/certificates/eyouth-deci-2026.pdf";
+  await expect(dialog.getByRole("link", { name: "Open the original PDF" })).toHaveAttribute("href", pdf);
+  const file = await request.get(pdf);
+  expect(file.status()).toBe(200);
+  expect(file.headers()["content-type"]).toContain("application/pdf");
+  expect((await file.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.keyboard.press("Escape");
+  await expect(card.getByRole("link")).toBeFocused();
 });
 
 test("experience preserves year-only dates and expands each role", async ({ page }) => {

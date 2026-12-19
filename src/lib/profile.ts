@@ -20,6 +20,15 @@ export const cv = { href: "/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf", download:
 
 export const roles = "Data Analyst, BI Analyst and Power BI Developer";
 
+// eYouth's final 2026 impact card. Session dates are distinct from employment dates.
+export const teachingImpact = {
+  id: "eyouth-deci-2026",
+  report: "https://eyouth-impact-2026.pages.dev/r/Qvo5bHHDEc7wt_v1",
+  students: "168",
+  sessions: "26",
+  rating: "4.73/5",
+};
+
 export type Experience = {
   role: string;
   company: string;
@@ -29,6 +38,7 @@ export type Experience = {
   track: "Analytics" | "Teaching" | "AI evaluation";
   summary: string;
   highlights: string[];
+  impact?: typeof teachingImpact;
 };
 
 export const experiences: Experience[] = [
@@ -48,6 +58,7 @@ export const experiences: Experience[] = [
   {
     role: "Data Analysis Instructor",
     company: "eYouth",
+    impact: teachingImpact,
     period: "Apr 2026 to present",
     location: "Cairo, Egypt",
     track: "Teaching",
@@ -100,6 +111,8 @@ export const education = {
 };
 
 export type Certificate = {
+  id?: string;
+  report?: string;
   title: string;
   issuer: string;
   date: string;
@@ -124,6 +137,16 @@ export const certificates: Certificate[] = [
     project: "meridian-supply-chain-intelligence",
     detail: "214 hours: 160 of technical training in Python, SQL, Excel and Power BI, 36 of soft skills and freelancing, and 18 of English. Wide World Importers was my team's graduation project.",
     group: "Data and AI",
+  },
+  {
+    id: teachingImpact.id,
+    report: teachingImpact.report,
+    title: "DECI 2026 teaching and mentoring",
+    issuer: "eYouth · Certificate of Appreciation",
+    date: "19 December 2026",
+    detail: "For teaching and mentoring students in the Digital Egypt Cubs Initiative (DECI) 2026. Certificate ID EY-DECI26-0022.",
+    group: "Recognition",
+    image: scan(teachingImpact.id, 1800, 1274, "pdf"),
   },
   {
     title: "SQL Masterclass, Advanced Level",

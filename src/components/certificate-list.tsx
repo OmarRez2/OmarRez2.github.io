@@ -8,12 +8,14 @@ import { ArrowRight, GraduationCap, Maximize2, X } from "lucide-react";
 import { openDialog } from "@/lib/dialog";
 import type { Certificate } from "@/lib/profile";
 
-export function CertificateList({ groups }: { groups: { name: string; items: Certificate[] }[] }) {
+const filters = ["All", "Data and AI", "Development", "Recognition"] as const;
+
+export function CertificateList({ items }: { items: Certificate[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Certificate | null>(null);
 
   const [filter, setFilter] = useState("All");
-  const visible = groups.filter(({ name }) => filter === "All" || filter === name).flatMap(({ items }) => items);
+  const visible = items.filter((item) => filter === "All" || filter === item.group);
 
   function view(event: MouseEvent<HTMLAnchorElement>, item: Certificate) {
     // Ctrl, Cmd and Shift clicks, and visitors without JavaScript, open the scan itself.
@@ -27,14 +29,14 @@ export function CertificateList({ groups }: { groups: { name: string; items: Cer
   return (
     <>
       <div role="group" aria-label="Filter credentials" className="js-only flex flex-wrap gap-2">
-        {["All", ...groups.map(({ name }) => name)].map((name) => (
+        {filters.map((name) => (
           <button type="button" className="chip-button" key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>
         ))}
       </div>
       <p role="status" className="sr-only">{`Showing ${visible.length} records: ${filter}`}</p>
       <ul className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((item) => (
-          <li key={item.title} className={`credential relative flex flex-col rounded-xl border p-5 ${item.image ? "border-line bg-surface" : "on-studio border-studio bg-studio text-studio-text"}`}>
+          <li id={item.id} key={item.title} className={`credential relative flex flex-col rounded-xl border p-5 target:outline-2 target:outline-offset-4 target:outline-mark ${item.image ? "border-line bg-surface" : "on-studio border-studio bg-studio text-studio-text"}`}>
             {item.image ? (
               <>
                 <a href={item.image.original} aria-haspopup="dialog" aria-label={`View ${item.title} certificate`} onClick={(event) => view(event, item)} className="block after:absolute after:inset-0">
@@ -72,7 +74,12 @@ export function CertificateList({ groups }: { groups: { name: string; items: Cer
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={active.image.src} alt={`${active.title} certificate issued by ${active.issuer}`} width={active.image.width} height={active.image.height} className="mx-auto mt-4 h-auto max-h-[68dvh] w-auto max-w-full" />
-            <a href={active.image.original} target="_blank" rel="noreferrer" className="link mt-3 inline-flex min-h-11 items-center">Open the original scan</a>
+            <div className="mt-3 flex flex-wrap gap-x-6">
+              <a href={active.image.original} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center">
+                {active.image.original.endsWith(".pdf") ? "Open the original PDF" : "Open the original scan"}
+              </a>
+              {active.report && <a href={active.report} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center">View my 2026 impact report</a>}
+            </div>
           </div>
         ) : null}
       </dialog>

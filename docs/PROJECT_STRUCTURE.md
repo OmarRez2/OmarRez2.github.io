@@ -41,7 +41,7 @@ Next.js 16 (App Router), exported statically to GitHub Pages. Run npm commands f
 | A job, course, skill or contact detail | `src/lib/profile.ts`, and the CV |
 | A page | `src/app/<route>/page.tsx`, `sitemap.ts`, and `routes` in `tests/site.spec.ts` |
 | A dashboard screenshot | Original in `assets-src/projects/`, WebP in `public/images/projects/`, then `scripts/optimize-images.py` |
-| A certificate | Original in `assets-src/certificates/`, then `scripts/optimize-images.py` and `profile.ts` |
+| A certificate | Keep the source in `assets-src/certificates/`. Publish the approved original and WebP previews in `public/images/certificates/`. For PDFs render the full page first. Register the format and dimensions in `profile.ts`. |
 
 ## Rules worth remembering
 
