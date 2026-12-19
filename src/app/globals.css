@@ -466,8 +466,76 @@
   .c-chip:has(input:checked) { forced-color-adjust: none; border-color: Highlight; background: Canvas; color: CanvasText; border-width: 3px; }
 }
 
+.skill-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  cursor: pointer;
+  min-height: 3.25rem;
+  padding: .5rem;
+  font-weight: 650;
+  font-size: clamp(.9rem, 2vw, 1.1rem);
+  line-height: 1.25;
+  border-radius: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.skill-choice:hover { border-color: var(--muted); }
+.skill-choice:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+.skill-choice:has(:checked) {
+  background: var(--studio);
+  color: var(--studio-text);
+  box-shadow: inset 0 -3px var(--accent);
+  border-color: var(--accent);
+}
+.skill-choice:has(:checked) svg { color: var(--accent); }
+.skill-panel { display: grid; }
+.skill-choice:has(input:not(:checked)) + .skill-panel { display: none; }
+.skill-example:hover { border-color: var(--link); }
+#skills summary svg { margin-inline-end: .25rem; }
+@media (forced-colors: active) {
+  .skill-choice:has(:checked) { border: 3px solid Highlight; }
+  .skill-choice:has(:checked) svg { color: CanvasText; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .skill-panel, .skill-panel details[open] > div { animation: arrive 200ms ease-out; }
+  .skill-choice, .skill-example, #skills summary svg { transition: border-color 160ms, rotate 160ms; }
+}
+
+.talk-link {
+  position: fixed;
+  z-index: 30;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 3rem;
+  padding: .65rem 1.125rem;
+  border: 1px solid #ffffff52;
+  border-radius: 999px;
+  background: #195e48;
+  color: white;
+  font-size: .9375rem;
+  font-weight: 650;
+  box-shadow: 0 4px 14px #08152530;
+}
+.talk-link:hover { background: #106f50; }
+.talk-link:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 7px #132739; }
+.talk-link[data-covered]:not(:focus-visible),
+body:has(dialog[open], :popover-open, input:focus, textarea:focus) .talk-link { visibility: hidden; }
+@media (min-width: 48rem) {
+  .talk-link { right: max(1.5rem, env(safe-area-inset-right)); bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .talk-link { animation: talk-in 320ms ease-out; transition: background-color 160ms; }
+  .talk-link svg { transition: transform 180ms; }
+  .talk-link:hover svg { transform: rotate(-9deg) scale(1.1); }
+  @keyframes talk-in { from { opacity: 0; clip-path: inset(0 0 0 20% round 999px); } }
+}
 @media print {
-  .site-header { display: none !important; }
+  .site-header, .talk-link { display: none !important; }
 }
 
 /* Browsers without the popover API would otherwise show the appearance panel permanently. */
