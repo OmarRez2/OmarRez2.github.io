@@ -32,6 +32,15 @@
 
 # local source originals (optimized WebP/JPG copies in public/ are published)
 /assets-src/
+/.remember/
+/graphify-out/
+/*.webp
+/*.png
+/*.mp4
+*.docx
+*.bundle
+*.key
+*.pfx
 # guard: never publish raw PNGs from public/
 /public/images/**/*.png
 /public/file.svg

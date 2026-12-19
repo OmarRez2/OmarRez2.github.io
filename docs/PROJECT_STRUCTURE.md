@@ -6,7 +6,7 @@ Next.js 16 (App Router), exported statically to GitHub Pages. Run npm commands f
 .
 ├─ src/
 │  ├─ app/                 Routes, metadata, sitemap, robots, globals.css (design tokens)
-│  ├─ components/          Header, footer, charts, dashboard viewer, filters, timeline
+│  ├─ components/          Navigation, floating contact, skill explorer, charts, viewer, filters, timeline
 │  ├─ lib/
 │  │  ├─ projects.ts       Every case study: finding, role, method, evidence, limits
 │  │  ├─ profile.ts        Contact, CV, experience, education, certificates, skills
@@ -15,15 +15,17 @@ Next.js 16 (App Router), exported statically to GitHub Pages. Run npm commands f
 │  └─ types/               Type references
 ├─ public/                 Everything here is published
 │  ├─ documents/           Downloadable CV (PDF only)
+│  ├─ video/               Optimized Power BI tour
 │  └─ images/              Portrait, projects/, certificates/, social/ (share cards)
 ├─ assets-src/             LOCAL ONLY, git-ignored originals
-│  ├─ projects/  portraits/  certificates/
+│  └─ projects/  portraits/  certificates/  recordings/  design-references/  starter-icons/
+├─ _local-backups/         LOCAL ONLY, recovery copies and QA captures
 ├─ tests/site.spec.ts      Browser tests against the static export
 ├─ scripts/
 │  ├─ verify-claims.py     Recomputes figures and writes chart-data.json
 │  ├─ optimize-images.py   WebP files and their 720px phone variants
 │  ├─ build-social-images.mjs  Share cards, 1200x630
-│  ├─ serve-export.mjs     Serves out/ on 127.0.0.1:4173
+│  ├─ serve-export.mjs     Serves out/ on 127.0.0.1:4173 with MP4 byte ranges
 │  ├─ test-browsers.mjs    Test suite in Chromium, Firefox and WebKit
 │  └─ measure-performance.mjs  Throttled load measurement
 ├─ docs/                   This guide, audit history, maintenance records
