@@ -26,7 +26,8 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2 className="type-sub">Contact and external links</h2>
-          <p className="mt-2">This site has no contact form and stores no messages. Email links open your own email app. LinkedIn, GitHub, Kaggle, WhatsApp and other external services have their own privacy policies. The site is hosted on GitHub Pages, so GitHub processes hosting requests.</p>
+          <p className="mt-2">The contact form prepares a draft in your email app or lets you copy the text. The site does not send or store your message. WhatsApp links open a conversation with a suggested message you can edit before sending.</p>
+          <p className="mt-2">LinkedIn, GitHub, Kaggle, WhatsApp and other external services have their own privacy policies. The site is hosted on GitHub Pages, so GitHub processes hosting requests.</p>
         </section>
         <section>
           <h2 className="type-sub">Questions</h2>

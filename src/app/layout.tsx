@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { SiteFooter } from "@/components/site-footer";
+import { FloatingContact } from "@/components/floating-contact";
+import { BrandIcon } from "@/components/brand-icons";
 import { PageMotion } from "@/components/page-motion";
 import { SiteHeader } from "@/components/site-header";
 import { appearanceScript } from "@/lib/appearance-script";
-import { siteUrl } from "@/lib/profile";
+import { contact, siteUrl } from "@/lib/profile";
 import "./globals.css";
 
 const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" data-scroll-behavior="smooth" className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
-        <noscript><style>{".js-only{display:none!important}"}</style></noscript>
+        <noscript><style>{".js-only{display:none!important}.talk-link{position:static;float:right;margin:1rem}"}</style></noscript>
       </head>
       <body className="min-h-dvh antialiased">
         <a className="skip-link" href="#main-content">Skip to content</a>
@@ -37,6 +39,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content" tabIndex={-1} className="overflow-clip outline-none">{children}</main>
         <PageMotion />
         <SiteFooter />
+        <FloatingContact href={contact.whatsapp}>
+          <BrandIcon name="whatsapp" className="size-5" />
+          Let’s talk
+        </FloatingContact>
         {gaMeasurementId ? <AnalyticsConsent measurementId={gaMeasurementId} /> : null}
       </body>
     </html>

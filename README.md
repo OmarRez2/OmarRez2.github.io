@@ -64,7 +64,7 @@ To view the export, run `node scripts/serve-export.mjs` and open http://127.0.0.
 
 ## Release
 
-Every push to `main` builds, tests and deploys through [GitHub Actions](.github/workflows/deploy-pages.yml). A failed test stops the deployment.
+Every push to `main` builds, tests and deploys through [GitHub Actions](.github/workflows/deploy-pages.yml). Keep the Pages publishing source set to GitHub Actions so only the verified `out/` artifact can go live. A failed test stops the deployment.
 
 ## Built with
 

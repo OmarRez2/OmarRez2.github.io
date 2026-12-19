@@ -27,6 +27,7 @@ for (const scheme of ["light", "dark"] as const) {
       for (const route of routes) {
         expect((await page.goto(route))?.status(), route).toBe(200);
         await expect(page.locator("main h1")).toHaveCount(1);
+        await expect(page.locator("a.talk-link")).toHaveCount(1);
         await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{50,}/);
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://omarrez2.github.io${route}`);
         const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
@@ -96,7 +97,59 @@ test("static content and navigation work without JavaScript", async ({ browser, 
   await expect(page.locator("main article")).toHaveCount(6);
   await expect(page.getByRole("navigation", { name: "Navigation without JavaScript" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeHidden();
+  await page.goto(`${baseURL}/about/#skills`);
+  await page.locator("label").filter({ hasText: "SQL & data" }).click();
+  await expect(page.getByText(/worked with Supabase/)).toBeVisible();
   await context.close();
+});
+
+test("skills use native keyboard navigation and link each skill to its evidence", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/about/#skills");
+  const areas = page.getByRole("radio");
+  await expect(areas).toHaveCount(4);
+  await areas.first().focus();
+  for (const [i, example] of [0, 1, 2, 4].entries()) {
+    if (i) await page.keyboard.press("ArrowRight");
+    await expect(areas.nth(i)).toBeChecked();
+    const panel = page.locator(".skill-panel:visible");
+    await expect(panel).toHaveCount(1);
+    await expect(panel).toHaveCSS("animation-name", "none");
+    await expect(panel.locator(".skill-example")).toHaveAttribute("href", `/projects/${slugs[example]}/`);
+    await panel.locator("summary").first().focus();
+    await page.keyboard.press("Enter");
+    await expect(panel.locator("details[open] a").first()).toBeVisible();
+    await areas.nth(i).focus();
+  }
+  const skills = await page.locator(".skill-panel details").evaluateAll(nodes =>
+    nodes.map(node => Array.from(node.querySelectorAll("a"), a => a.pathname)));
+  expect(skills).toHaveLength(24);
+  for (const links of skills) {
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(slugs.map(slug => `/projects/${slug}/`)).toContain(link);
+  }
+});
+
+test("floating contact reuses the prefilled destination and yields to video controls", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const link = page.locator(".talk-link");
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAccessibleName(/talk on WhatsApp/);
+  await expect(link).toHaveCSS("animation-name", "none");
+  await expect(link).toHaveAttribute("target", "_blank");
+  const href = await page.locator("footer a[href^='https://wa.me/']").getAttribute("href");
+  expect(new URL(href!).searchParams.get("text")).toContain("Omar");
+  await expect(link).toHaveAttribute("href", href!);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(link).toBeVisible();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await page.goto(`/projects/${slugs[0]}/`);
+  await page.locator("video").evaluate(video => video.scrollIntoView({ block: "end" }));
+  await expect(link).toBeHidden();
+  await page.goto("/");
+  await expect(link).toBeVisible();
 });
 
 test("home first screen introduces Omar: name, face, role and the main actions", async ({ page }) => {
@@ -492,6 +545,14 @@ test("Power BI tour has a poster and controls without an initial video download"
   await tap(page.getByText("Watch Power BI tour"));
   await expect(video).toBeInViewport();
   expect(downloads).toEqual([]);
+});
+
+test("the Power BI recording supports seeking without downloading the entire file", async ({ request }) => {
+  const response = await request.get("/video/wwi-power-bi.mp4", { headers: { Range: "bytes=4-7" } });
+  expect(response.status()).toBe(206);
+  expect(response.headers()["content-type"]).toContain("video/mp4");
+  expect(response.headers()["content-range"]).toMatch(/^bytes 4-7\/\d+$/);
+  expect((await response.body()).toString()).toBe("ftyp");
 });
 
 test("motion enhances the static figures and stops on a reduced motion change", async ({ page }) => {

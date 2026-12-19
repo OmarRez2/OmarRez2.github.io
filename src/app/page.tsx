@@ -61,7 +61,7 @@ function Hero() {
         <div className="portrait-light relative -mx-[clamp(1.25rem,4vw,3.5rem)] h-[min(48svh,27rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-auto lg:w-[54%]">
           <Image src="/images/omar-portrait-suit-v2.webp" alt="Portrait of Omar Rezk" fill preload sizes="(max-width: 1024px) 100vw, 54vw" className="portrait-fade object-cover object-[50%_18%]" />
         </div>
-        <div className="relative z-10 -mt-14 pb-10 lg:mt-0 lg:flex lg:min-h-[min(40rem,calc(100svh-12.5rem))] lg:flex-col lg:justify-center lg:py-14">
+        <div className="relative z-10 -mt-14 pb-24 lg:mt-0 lg:flex lg:min-h-[min(40rem,calc(100svh-12.5rem))] lg:flex-col lg:justify-center lg:py-14">
           <h1 className="type-hero max-w-[6ch]">Omar Rezk</h1>
           <p className="mt-5 text-balance text-lg font-medium text-studio-muted sm:text-xl lg:mt-7">{roles}</p>
           <p className="type-finding mt-3 max-w-[19ch]">Data made clear. <span className="hero-type">Decisions made better.</span></p>
@@ -141,9 +141,8 @@ export default function HomePage() {
       <section className="border-y border-line bg-surface">
         <div className="shell grid gap-x-16 gap-y-10 py-16 lg:grid-cols-[1fr_1.7fr] lg:py-24">
           <div>
-            <h2 className="type-section">What I can do, and where to check</h2>
-            <p className="mt-5 max-w-[46ch] text-muted">I do not rate my own skills. Each line links to work you can open.</p>
-            <Link href="/about/#skills" className="link mt-3 inline-flex min-h-11 items-center">See the evidence for each skill</Link>
+            <h2 className="type-section">How I use my skills</h2>
+            <Link href="/about/#skills" className="link mt-3 inline-flex min-h-11 items-center">Explore skills by area</Link>
           </div>
           <dl className="border-t border-ink">
             {proof.map((item) => (

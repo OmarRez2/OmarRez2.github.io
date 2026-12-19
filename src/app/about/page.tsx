@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CareerTimeline } from "@/components/career-timeline";
-import { SkillsMatrix } from "@/components/skills-matrix";
+import { SkillExplorer } from "@/components/skill-explorer";
 import { pageMetadata } from "@/lib/metadata";
 import { cv, education } from "@/lib/profile";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: "Omar Rezk's experience in analytics, teaching and AI evaluation, with education, languages and a skills matrix that links every skill to a project.",
+  description: "Explore Omar Rezk’s experience in analytics and teaching, with examples of SQL, Python and Power BI work from six case studies.",
   path: "/about/",
 });
 
@@ -24,6 +24,7 @@ export default function AboutPage() {
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href={cv.href} download={cv.download} className="btn btn-primary">Download CV</a>
             <a className="link inline-flex min-h-11 items-center" href="#experience">View experience</a>
+            <a className="link inline-flex min-h-11 items-center" href="#skills">Explore skills</a>
           </div>
         </div>
         <div className="relative aspect-[5/6] w-full max-w-md overflow-hidden rounded-md bg-studio max-lg:hidden lg:justify-self-end">
@@ -41,10 +42,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="skills" className="shell py-16 lg:py-24">
+      <section id="skills" className="shell py-12 lg:py-16">
         <h2 className="type-section">Skills in practice</h2>
-        <p className="mt-4 mb-10 max-w-[60ch] text-muted">Select a project to open the case study that uses the skill.</p>
-        <SkillsMatrix />
+        <p className="mt-3 mb-6 text-muted">Choose an area, then expand a skill to see where I used it.</p>
+        <SkillExplorer />
       </section>
 
       <section className="border-t border-line bg-surface">

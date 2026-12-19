@@ -200,9 +200,17 @@ const PIZ = "pizza-sales-performance";
 const all = projects.map((project) => project.slug);
 
 /** Skills a visitor can check in a public project. `projects` holds case study slugs. */
-export const skillGroups: { title: string; skills: { name: string; projects: string[] }[] }[] = [
+export const skillGroups: {
+  title: string;
+  example: string;
+  contribution: string;
+  tools?: string;
+  skills: { name: string; projects: string[] }[];
+}[] = [
   {
     title: "Analysis",
+    example: WWI,
+    contribution: "I connected our team’s SQL Server warehouse to Power BI and documented how we checked invoice totals and report measures.",
     skills: [
       { name: "KPI definition and reporting", projects: all },
       { name: "Data cleaning and validation", projects: [WWI, FIN, UBR, SAL] },
@@ -213,6 +221,8 @@ export const skillGroups: { title: string; skills: { name: string; projects: str
   },
   {
     title: "Power BI",
+    example: FIN,
+    contribution: "I built the model and DAX measures behind the transaction report, including year-on-year comparisons.",
     skills: [
       { name: "Report design", projects: [FIN, UBR, BNK, SAL, PIZ] },
       { name: "DAX measures", projects: [FIN, UBR, BNK, SAL, PIZ] },
@@ -226,7 +236,10 @@ export const skillGroups: { title: string; skills: { name: string; projects: str
     ],
   },
   {
-    title: "SQL and data engineering",
+    title: "SQL & data",
+    example: UBR,
+    contribution: "I wrote SQL Server queries to compare demand by weekday, accounting for how often each day appeared in the data.",
+    tools: "I’ve also worked with Supabase.",
     skills: [
       { name: "SQL Server and T-SQL", projects: [WWI, UBR, BNK, SAL, PIZ] },
       { name: "KPI views", projects: [FIN, UBR, SAL] },
@@ -236,7 +249,9 @@ export const skillGroups: { title: string; skills: { name: string; projects: str
     ],
   },
   {
-    title: "Python and tools",
+    title: "Python & tools",
+    example: SAL,
+    contribution: "I used Python and Excel to clean and explore the sales data before building the Power BI report.",
     skills: [
       { name: "Pandas and Jupyter", projects: [WWI, FIN, SAL] },
       { name: "Python scripting", projects: [WWI, UBR] },
