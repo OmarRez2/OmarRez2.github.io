@@ -5,22 +5,18 @@ import { certificates } from "@/lib/profile";
 
 export const metadata: Metadata = pageMetadata({
   title: "Certificates",
-  description: "Omar Rezk's training and recognition in data analysis, SQL, AI and development, including DEPI, Almentor, Samsung, Huawei, IEEE and ITI.",
+  description: "Explore Omar Rezk’s data analysis and AI training and eYouth’s recognition for teaching and mentoring in the Digital Egypt Cubs Initiative.",
   path: "/certificates/",
 });
-
-const groups = (["Data and AI", "Development", "Recognition"] as const).map((name) => (
-  { name, items: certificates.filter((item) => item.group === name) }
-));
 
 export default function CertificatesPage() {
   return (
     <div className="shell pt-10 pb-20 lg:pt-14 lg:pb-28">
       <header className="pb-6">
         <h1 className="type-page">Certificates and training</h1>
-        <p className="mt-5 max-w-[62ch] text-lg text-muted">Select a certificate to see the details and open the original scan.</p>
+        <p className="mt-5 max-w-[62ch] text-lg text-muted">Select a certificate to see the details and open the original document.</p>
       </header>
-      <CertificateList groups={groups} />
+      <CertificateList items={certificates} />
     </div>
   );
 }

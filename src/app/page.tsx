@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CareerTimeline } from "@/components/career-timeline";
 import { FindingChart } from "@/components/finding-chart";
 import { jsonLd, pageMetadata } from "@/lib/metadata";
-import { contact, cv, education, roles, siteUrl } from "@/lib/profile";
+import { contact, cv, education, roles, siteUrl, teachingImpact } from "@/lib/profile";
 import { projects, type Project } from "@/lib/projects";
 
 export const metadata: Metadata = pageMetadata({
@@ -48,7 +48,7 @@ const proof = [
   { skill: "Power BI and DAX", claim: "Built a report with 22 DAX measures and year-on-year comparisons", project: "finsight-finance-analysis" },
   { skill: "Python", claim: "Cleaned 50,069 raw rows in a notebook that records every decision", project: "finsight-finance-analysis" },
   { skill: "Leading delivery", claim: "Integrated the warehouse and Power BI report and built the Meridian web demo", project: "meridian-supply-chain-intelligence" },
-  { skill: "Teaching", claim: "Taught Python to 100+ learners at Almentor, and now teach SQL and Power BI at eYouth", project: null },
+  { skill: "Teaching", claim: `I teach SQL and Power BI at eYouth. In 2026, ${teachingImpact.students} students attended my Digital Egypt Cubs sessions`, project: null },
 ];
 
 const [flagship, ...rest] = projects;
@@ -150,8 +150,8 @@ export default function HomePage() {
                 <dt className="type-sub">{item.skill}</dt>
                 <dd>
                   {item.claim}.{" "}
-                  <Link href={item.project ? `/projects/${item.project}/` : "/about/#experience"} className="link whitespace-nowrap">
-                    {item.project ? projects.find((project) => project.slug === item.project)!.shortTitle : "Experience"}
+                  <Link href={item.project ? `/projects/${item.project}/` : "/about/#eyouth"} className="link whitespace-nowrap">
+                    {item.project ? projects.find((project) => project.slug === item.project)!.shortTitle : "Teaching at eYouth"}
                   </Link>
                 </dd>
               </div>
