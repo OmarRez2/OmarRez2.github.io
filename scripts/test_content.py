@@ -7,7 +7,7 @@ import unittest
 
 import pymupdf
 
-from check_content import check, violations
+from check_content import check, picture_violations, violations
 
 
 class TeamAttributionTests(unittest.TestCase):
@@ -56,6 +56,17 @@ class TeamAttributionTests(unittest.TestCase):
             self.assertEqual(check([path]), expected, errors.getvalue())
             if expected:
                 self.assertIn(path.name, errors.getvalue())
+
+    def test_text_read_from_pictures(self):
+        for lines in (["Operator", "Nine-member team"], ["Team 9"], ["our team of", "nine"]):
+            with self.subTest(lines=lines):
+                self.assertTrue(picture_violations(lines))
+        for lines in (
+            ["05 Team members and responsibilities"], ["DEPI graduation project team", "13"],
+            ["2", "Professional Data Analyst"], ["Project team", "Operator"],
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(picture_violations(lines), [])
 
     def test_rendered_html_and_metadata(self):
         with TemporaryDirectory() as folder:
