@@ -6,6 +6,7 @@
     "dev": "next dev",
     "check:content": "python -X utf8 -B scripts/check_content.py",
     "test:content": "python -X utf8 -B scripts/test_content.py",
+    "check:github": "python -X utf8 -B scripts/check_github.py",
     "build": "npm run check:content && next build && npm run check:content -- --built",
     "start": "next start",
     "lint": "eslint",

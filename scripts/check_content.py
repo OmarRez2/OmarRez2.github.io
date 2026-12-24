@@ -17,33 +17,47 @@ TEXT = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".md", ".mdx", ".html", ".htm",
 NUMBER = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
           r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|"
           r"thirty|forty|fifty|sixty|seventy|eighty|ninety|dozen)")
-PEOPLE = r"(?:people|persons?|members?|teammates?|students?|analysts?|contributors?|developers?|participants?)"
+PEOPLE = (r"(?:people|persons?|members?|teammates?|students?|graduates?|colleagues|professionals?|analysts?|"
+          r"engineers?|specialists?|trainees?|contributors?|developers?|participants?)")
 QUANTITY = rf"{NUMBER}(?:\s+(?:one|two|three|four|five|six|seven|eight|nine))?"
+ORDINAL = (r"(?:third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|\d+(?:st|nd|rd|th)|"
+           r"ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)")
+# A small number of people is a headcount even when the word "team" is missing.
+# Students and learners are left out: teaching results are published on purpose.
+SMALL = (r"(?:[2-9]|1\d|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+         r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|dozen)")
+HEADS = (r"(?:people|persons?|members?|teammates?|graduates?|colleagues|professionals?|analysts?|engineers?|"
+         r"specialists?|trainees?|contributors?|developers?|(?:work ?stream|track|team) leads?)")
+AR_NUMBER = (r"(?:اثنان|اثنين|ثلاثة?|[أا]ربعة?|خمسة?|ستة?|سبعة?|ثماني?ة?|تسعة?|عشرة?)")
+AR_PEOPLE = (r"(?:[أا]شخاص|[أا]فراد|[أا]عضاء|خريجين|خريجون|طلاب|زملاء|محللين|محللون|مهندسين|مهندسون|"
+             r"متخصصين|متخصصون|متدربين|متدربون|قادة)")
 RULES = [
     rf"team\s*(?:(?:of|no\.?|number|id|size|headcount|consist(?:s|ed|ing)? of|made up of|composed of)\s*)?{QUANTITY}",
     rf"team\s+(?:was |is )?(?:made up of|composed of|comprised of|numbered)\s+{QUANTITY}",
     rf"{QUANTITY}\s+{PEOPLE}\s+(?:[a-z]+\s+){{0,4}}team",
-    rf"{QUANTITY}\s+(?:strong\s+)?team",
+    rf"(?!0\d){QUANTITY}\s+(?:strong\s+)?team",  # "03_Team_Roles" is a document number
     rf"{QUANTITY}\s+(?:team members?|members?|teammates?|of us)",
     rf"(?:team (?:of|with)|group of)\s+(?:exactly |about |over |more than )?{QUANTITY}\s+{PEOPLE}",
     rf"(?:team|group)\s+(?:of\s+)?(?:#|number|no\.?)?\s*{QUANTITY}\s+(?:members?|people)",
     rf"(?:team|group)\s+(?:size|headcount|number|id)\s+(?:is |was )?{QUANTITY}",
-    rf"(?:team|group)\s+(?:of\s+)?(?:sixth|6th|vi)\b",
-    rf"(?:sixth|6th)\s+team",
+    rf"(?:team|group)\s+(?:of\s+)?{ORDINAL}",
+    rf"{ORDINAL}\s+team",
+    rf"{SMALL}\s+(?:[a-z]+\s+){{0,2}}{HEADS}",
     rf"(?:led|managed|supervised|coordinated|worked with)\s+{QUANTITY}\s+{PEOPLE}",
     rf"team\s+(?:has|had|includes?|included|comprises?|comprised|was|is|with)\s+{QUANTITY}\s+{PEOPLE}",
     rf"(?:headcount|team members|members of (?:our|the) team)\s+(?:of |was |is )?{QUANTITY}",
     rf"(?:we were|there were)\s+{QUANTITY}\s+(?:of us|(?:in|on) (?:our|the) team)",
     rf"(?:team size|size of (?:our|the) team)\s+(?:of |was |is )?{QUANTITY}",
-    r"(?:ال)?فريق(?:نا)?\s*(?:(?:رقم|مكون من|يتكون من|من)\s*)?(?:\d+|ستة|ست)",
-    r"(?:\d+|ستة|ست)\s+(?:أعضاء|افراد|أفراد)\s+(?:في )?(?:ال)?فريق(?:نا)?",
+    rf"(?:ال)?فريق(?:نا)?\s*(?:(?:رقم|مكون من|يتكون من|من)\s*)?(?:\d+|{AR_NUMBER})",
+    rf"(?:\d{{1,2}}|{AR_NUMBER})\s+(?:من\s+)?(?:ال)?{AR_PEOPLE}",
+    rf"(?:ال)?{AR_PEOPLE}(?:\s+\w+){{0,3}}\s+ال{AR_NUMBER}",
 ]
 PROHIBITED = re.compile(r"\b(?:" + "|".join(RULES) + r")\b", re.IGNORECASE)
 
 
 def violations(text):
     text = unicodedata.normalize("NFKC", html.unescape(text))
-    text = re.sub(r"[\u00ad\u200b-\u200f\ufeff]", "", text)
+    text = re.sub(r"[\u00ad\u200b-\u200f\ufeff\u0640\u064b-\u0652]", "", text)  # also Arabic vowel marks
     text = re.sub(r"[-‐‑‒–—−_#:=№\s]+", " ", text)
     return sorted({match.group() for match in PROHIBITED.finditer(text)})
 
