@@ -62,6 +62,15 @@ def violations(text):
     return sorted({match.group() for match in PROHIBITED.finditer(text)})
 
 
+def picture_violations(lines):
+    """Checks text read from a picture or a page, where section and page numbers stand next to other words."""
+    lines = [re.sub(r"^\W*0\d\b\W*", "", line) for line in lines if line.strip()]  # "05 Team members" is a heading
+    found = {phrase for line in lines for phrase in violations(line)}
+    for pair in zip(lines, lines[1:]):  # a phrase can continue on the next line
+        found.update(phrase for phrase in violations(" ".join(pair)) if not re.search(r"\d", phrase))
+    return sorted(found)
+
+
 def content(path):
     if path.suffix.lower() == ".pdf":
         with pymupdf.open(path) as pdf:

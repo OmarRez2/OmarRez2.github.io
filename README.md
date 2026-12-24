@@ -37,7 +37,7 @@ On the prepared Windows copy, `START-PORTFOLIO.cmd` starts the production build 
 
 ## Check a change
 
-Credit collaborators and describe individual contributions. Never publish a team identifier or headcount in the portfolio, metadata, documentation or CV. Keep original evidence intact and review text inside images and recordings manually.
+Credit collaborators and describe individual contributions. Never publish a team identifier or headcount in the portfolio, metadata, documentation or CV. Keep original evidence intact. Run `npm run check:pictures` on new pictures, documents and recordings, then look at them yourself, because small or stylised text can be missed.
 
 Builds use Python 3.12+ with PyMuPDF to read the public CV. This check runs before and after compilation. CI also validates the final Pages artifact before upload.
 
@@ -46,6 +46,7 @@ python -m pip install "PyMuPDF>=1.26,<3"
 npm run test:content
 npm run check:content
 npm run check:github      # the live GitHub profile and every public repository; needs the internet
+npm run check:pictures    # text inside pictures, PDFs, Office files and videos; Windows, with Pillow (and FFmpeg for video)
 ```
 
 The tests run against the static export, so build it first.
