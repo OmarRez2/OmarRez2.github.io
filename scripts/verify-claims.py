@@ -8,7 +8,9 @@ regenerates src/lib/chart-data.json. A mismatch exits with status 1, so a chart
 can never drift away from the files it links to.
 """
 import json
+import re
 import sys
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -38,6 +40,34 @@ def check(label, actual, expected, tolerance=0.0):
 
 
 data = {}
+
+
+def report_pages(report):
+    """Pages a reader can open in a Power BI file or project folder. Tooltip pages do not count."""
+    if report.is_dir():
+        pages = [json.loads(p.read_text("utf-8")) for p in report.glob("definition/pages/*/page.json")]
+    else:
+        with zipfile.ZipFile(report) as pbix:
+            names = pbix.namelist()
+            if "Report/Layout" in names:  # older file format
+                pages = json.loads(pbix.read("Report/Layout").decode("utf-16-le"))["sections"]
+            else:
+                pages = [json.loads(pbix.read(n)) for n in names if n.endswith("/page.json")]
+    return sum(page.get("type") != "Tooltip" for page in pages)
+
+
+# --- Report pages: what each case study says against the Power BI file --------
+site = (Path(__file__).resolve().parent.parent / "src" / "lib" / "projects.ts").read_text("utf-8")
+published = dict(re.findall(r'slug: "([^"]+)"(?:(?!slug: ").)*?reportPages: (\d+)', site, re.S))
+for slug, report in {
+    "meridian-supply-chain-intelligence": WWI / "08_Power_BI" / "Supply Chain.pbix",
+    "finsight-finance-analysis": next(FIN.glob("*.Report")),
+    "uber-trips-analytics": UBR / "Uber_Project.pbix",
+    "bank-loan-analysis": BNK / "Bank Loan.pbix",
+    "sales-intelligence-hub": SAL / "Sales_Intelligence_Dashboard.pbix",
+    "pizza-sales-performance": PIZ / "Pizza Sales.pbix",
+}.items():
+    check(f"Report pages, {slug}", report_pages(report), published.get(slug, 0))
 
 # --- Wide World Importers -------------------------------------------------
 csv = WWI / "00_Source_Data" / "CSV_Exports"
