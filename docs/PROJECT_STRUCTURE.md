@@ -22,7 +22,8 @@ Next.js 16 (App Router), exported statically to GitHub Pages. Run npm commands f
 ├─ _local-backups/         LOCAL ONLY, recovery copies and QA captures
 ├─ tests/site.spec.ts      Browser tests against the static export
 ├─ scripts/
-│  ├─ verify-claims.py     Recomputes figures and writes chart-data.json
+│  ├─ verify-claims.py     Recomputes figures and report pages, and writes chart-data.json
+│  ├─ check_github.py      Checks the wording of the live GitHub profile and repositories
 │  ├─ optimize-images.py   WebP files and their 720px phone variants
 │  ├─ build-social-images.mjs  Share cards, 1200x630
 │  ├─ serve-export.mjs     Serves out/ on 127.0.0.1:4173 with MP4 byte ranges

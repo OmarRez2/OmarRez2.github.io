@@ -45,6 +45,7 @@ Builds use Python 3.12+ with PyMuPDF to read the public CV. This check runs befo
 python -m pip install "PyMuPDF>=1.26,<3"
 npm run test:content
 npm run check:content
+npm run check:github      # the live GitHub profile and every public repository; needs the internet
 ```
 
 The tests run against the static export, so build it first.
