@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** Title, description, canonical URL and share card for one page. `path` ends with a slash. */
-export function pageMetadata({ title, description, path, image = "/images/social/home.jpg", imageAlt = "Omar Rezk, Data Analyst and Power BI Developer" }: {
+export function pageMetadata({ title, description, path, image = "/images/social/home.jpg", imageAlt = "Omar Rezk | Data Engineering, Data Analytics and Business Intelligence" }: {
   title: string;
   description: string;
   path: string;

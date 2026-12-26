@@ -24,7 +24,7 @@ export default function ProjectsPage() {
     <>
       <header className="shell grid items-end gap-x-14 gap-y-4 pt-10 pb-8 lg:grid-cols-2 lg:pt-14">
         <h1 className="type-page">Projects</h1>
-        <p className="max-w-[52ch] text-lg text-muted">Six questions I explored with public data. Follow each finding back to the dashboard, source files and analysis.</p>
+        <p className="max-w-[52ch] text-lg text-muted">Six case studies across more than a million public records. Trace each finding from the dashboard back to the source files and analysis.</p>
       </header>
       <section className="shell pb-20 lg:pb-28">
         <h2 className="sr-only">Case studies</h2>

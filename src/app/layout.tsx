@@ -18,7 +18,7 @@ const gaMeasurementId = /^G-[A-Z0-9]+$/i.test(configuredGaId) ? configuredGaId.t
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "Omar Rezk",
-  title: { default: "Omar Rezk | Data Analyst and Power BI Developer", template: "%s | Omar Rezk" },
+  title: { default: "Omar Rezk | Data Engineering, Data Analytics and Business Intelligence", template: "%s | Omar Rezk" },
   authors: [{ name: "Omar Rezk", url: siteUrl }],
   creator: "Omar Rezk",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
