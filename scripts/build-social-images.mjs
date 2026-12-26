@@ -23,7 +23,8 @@ await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
 await page.goto(`${base}/projects/`);
 const slugs = await page.locator("[data-project]").evaluateAll((nodes) => nodes.map((node) => node.dataset.project));
 
-for (const slug of [null, ...slugs]) {
+const cards = process.argv.includes("--home") ? [null] : [null, ...slugs];
+for (const slug of cards) {
   await page.goto(slug ? `${base}/projects/${slug}/` : `${base}/`);
   await page.evaluate(async (isProject) => {
     const text = (selector) => document.querySelector(selector)?.textContent ?? "";
@@ -43,8 +44,9 @@ for (const slug of [null, ...slugs]) {
     } else {
       image.src = "/images/omar-portrait-suit-v2.webp";
       left.append(
-        el("p", "margin-top:56px;font-size:150px;font-weight:800;font-stretch:118%;line-height:.9;letter-spacing:-.045em", "Omar Rezk"),
-        el("p", "margin-top:38px;font-size:31px;font-weight:600;line-height:1.3;text-wrap:balance", "Data Analyst, BI Analyst and Power BI Developer"),
+        el("p", "margin-top:20px;font-size:142px;font-weight:800;font-stretch:118%;line-height:.9;letter-spacing:-.045em", "Omar Rezk"),
+        el("p", "margin-top:40px;font-size:43px;font-weight:700;line-height:1.2", "Data Engineering"),
+        el("p", "margin-top:10px;font-size:30px;line-height:1.3;color:var(--studio-muted)", "Data Analytics & Business Intelligence"),
       );
     }
     left.append(el("span", "display:block;margin-top:16px;width:72px;height:7px;background:var(--accent)"));
@@ -56,4 +58,4 @@ for (const slug of [null, ...slugs]) {
   await page.screenshot({ path: `${outDir}/${slug ?? "home"}.jpg`, type: "jpeg", quality: 88 });
 }
 await browser.close();
-console.log(`Wrote ${slugs.length + 1} images to ${outDir}`);
+console.log(`Wrote ${cards.length} images to ${outDir}`);

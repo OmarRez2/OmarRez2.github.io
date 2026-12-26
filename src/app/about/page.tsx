@@ -7,7 +7,7 @@ import { cv, education } from "@/lib/profile";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: "Explore Omar Rezk’s experience in analytics and teaching, with examples of SQL, Python and Power BI work from six case studies.",
+  description: "Explore Omar Rezk’s work in data engineering, data analytics and business intelligence, from Python ETL and SQL warehousing to Power BI and teaching.",
   path: "/about/",
 });
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
     <>
       <header className="shell grid items-center gap-x-16 gap-y-10 py-12 lg:grid-cols-[1.35fr_1fr] lg:py-16">
         <div>
-          <h1 className="type-page max-w-[18ch]">I analyse data, then teach people to read it</h1>
+          <h1 className="type-page max-w-[18ch]">I build the pipeline and teach the analysis</h1>
           <div className="mt-6 max-w-[58ch] space-y-4 text-lg">
-            <p>I’m a data analyst and Power BI developer based in Cairo. I start with a business question, check the source data and build the SQL queries, model and report that answer it.</p>
-            <p>Teaching more than 100 learners has changed how I design reports. I want someone opening a dashboard for the first time to see what matters and understand how I got there.</p>
+            <p>I’m a data analyst, Power BI developer and instructor in Cairo. My work connects data engineering, data analytics and business intelligence. I build Python pipelines, manage SQL databases and design reports for managers.</p>
+            <p>In class, I ask students to trace a number on a dashboard back to the original records. I use the same test at work, checking each transformation and explaining which comparisons the data supports.</p>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href={cv.href} download={cv.download} className="btn btn-primary">Download CV</a>

@@ -48,11 +48,12 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.linkedin.com/company/al-faroukedu/",
     period: "Sep 2026 to present",
     track: "Analytics",
-    summary: "I analyse how educational course launches perform and turn campaign data into recommendations for the marketing team.",
+    summary: "I manage the marketing database in Supabase (PostgreSQL) and build Python pipelines for campaign analysis. I automate checks for weekly and monthly management reports.",
     highlights: [
-      "Track click-through rate (CTR) and related campaign KPIs for course launches.",
-      "Prepare marketing data with SQL and use statistical analysis to identify performance trends.",
-      "Present insights and recommendations that support campaign evaluation.",
+      "Maintain SQL tables and views. My Python ETL pipeline extracts, cleans, transforms and validates social media exports before loading them into a consistent history.",
+      "Analyse course launches using SQL and statistics. I track click-through rates and flag periods that cannot be compared fairly.",
+      "Built an interactive dashboard in Arabic and English using React, TypeScript and Supabase so managers can follow campaign KPIs.",
+      "Reconcile report figures with source files and present findings and recommendations to management to guide campaign decisions.",
     ],
   },
   {
@@ -262,7 +263,7 @@ export const skillGroups: {
     title: "SQL & data",
     example: UBR,
     contribution: "I wrote SQL Server queries to compare demand by weekday, accounting for how often each day appeared in the data.",
-    tools: "I’ve also worked with Supabase.",
+    tools: "I’ve worked with Supabase (PostgreSQL) at Al Farouk, managing SQL tables and views for recurring reports.",
     skills: [
       { name: "SQL Server and T-SQL", projects: [WWI, UBR, BNK, SAL, PIZ] },
       { name: "KPI views", projects: [FIN, UBR, SAL] },
@@ -277,7 +278,7 @@ export const skillGroups: {
     contribution: "I used Python and Excel to clean and explore the sales data before building the Power BI report.",
     skills: [
       { name: "Pandas and Jupyter", projects: [WWI, FIN, SAL] },
-      { name: "Python scripting", projects: [WWI, UBR] },
+      { name: "Python scripting and automation", projects: [WWI, UBR] },
       { name: "Excel", projects: [BNK, SAL, PIZ] },
       { name: "Git and GitHub", projects: all },
       { name: "TypeScript and D3", projects: [WWI] },
@@ -289,7 +290,9 @@ export const skillGroups: {
 export const otherSkills: { name: string; source: string }[] = [
   { name: "Statistical analysis", source: "current marketing analytics role" },
   { name: "Power BI Service and row-level security", source: "CV" },
-  { name: "PostgreSQL and MySQL", source: "CV" },
+  { name: "Supabase and PostgreSQL", source: "marketing database at Al Farouk" },
+  { name: "Python ETL and automated reporting", source: "weekly and monthly reporting at Al Farouk" },
+  { name: "MySQL", source: "CV" },
   { name: "Tableau, Power Automate and PivotTables", source: "CV" },
   { name: "Scikit-learn", source: "Tesla stock notebook on Kaggle" },
   { name: "TensorFlow, classification and NLP", source: "CV and Samsung Innovation Campus" },

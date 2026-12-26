@@ -165,6 +165,8 @@ test("home first screen introduces Omar: name, face, role and the main actions",
     const inFirstScreen = [
       page.getByRole("heading", { level: 1, name: "Omar Rezk" }),
       portrait,
+      page.getByText("Data Engineering", { exact: true }),
+      page.getByText("Data Analytics · Business Intelligence", { exact: true }),
       page.getByText("Data Analyst, BI Analyst and Power BI Developer", { exact: true }),
       page.getByRole("link", { name: "Explore my work" }),
       page.getByRole("link", { name: "Download CV" }),
@@ -174,6 +176,24 @@ test("home first screen introduces Omar: name, face, role and the main actions",
     expect((await portrait.boundingBox())!.width, `${viewport.width}px`).toBeGreaterThanOrEqual(340);
   }
   await expect(page.getByRole("link", { name: "Explore my work" })).toHaveAttribute("href", /\/projects\/?$/);
+});
+
+test("career branding stands on its own and experience documents the pipeline", async ({ page }) => {
+  await page.goto("/");
+  const hero = await page.locator("main section").first().innerText();
+  const title = await page.title();
+  const alt = await page.locator('meta[property="og:image:alt"]').getAttribute("content");
+  for (const copy of [hero, title, alt]) {
+    for (const field of ["Data Engineering", "Data Analytics", "Business Intelligence"]) {
+      expect(copy).toContain(field);
+    }
+    expect(copy).not.toMatch(/WWI|Wide World Importers|Meridian|FinSight|Al Farouk|revenue|%|\$/i);
+  }
+  await page.goto("/about/");
+  const job = page.locator(".career-step").filter({ hasText: "Al Farouk" });
+  await expect(job).toContainText("Supabase (PostgreSQL)");
+  await expect(job).toContainText("Python ETL");
+  await expect(job).toContainText("weekly and monthly management reports");
 });
 
 test("the CV downloads as a PDF under a clear file name", async ({ page }) => {

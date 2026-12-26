@@ -9,8 +9,8 @@ import { contact, cv, education, roles, siteUrl, teachingImpact } from "@/lib/pr
 import { projects, type Project } from "@/lib/projects";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Omar Rezk | Data Analyst and Power BI Developer",
-  description: "Omar Rezk is a data analyst and Power BI developer in Cairo. Six case studies in SQL, Python and Power BI, each with a clear finding and the files behind it.",
+  title: "Omar Rezk | Data Engineering, Data Analytics and Business Intelligence",
+  description: "Cairo-based data analyst, Power BI developer and instructor Omar Rezk builds Python pipelines, manages PostgreSQL databases and automates management reporting.",
   path: "/",
 });
 
@@ -29,18 +29,18 @@ const profileJsonLd = {
     email: `mailto:${contact.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
     sameAs: [contact.linkedin, contact.github, contact.kaggle, contact.facebook, contact.instagram],
-    knowsAbout: ["Data analysis", "Business intelligence", "Power BI", "DAX", "SQL", "Python", "Data modeling"],
+    knowsAbout: ["Data Engineering", "Data Analytics", "ETL", "Data warehousing", "PostgreSQL", "Supabase", "Power Query", "Reporting automation", "Data Analytics Instruction", "Business intelligence", "Power BI", "DAX", "SQL", "Python", "Data modeling"],
     knowsLanguage: ["ar", "en"],
     worksFor: { "@type": "Organization", name: "Al Farouk Educational Services" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   },
 };
 
-const facts = [
-  { value: "1M+", label: "records analysed across six projects" },
-  { value: "100+", label: "learners taught at Almentor" },
-  { value: "6", label: "case studies with public source files" },
-  { value: "Team lead", label: "DEPI graduation project" },
+const workflow = [
+  ["Data engineering", "Extract, clean and load data with Python and SQL."],
+  ["Data quality", "Validate records and reconcile totals against the source."],
+  ["Business intelligence", "Model data in Power BI and automate recurring reports."],
+  ["Instruction", "Teach analysts to question a metric and explain the result."],
 ];
 
 const proof = [
@@ -48,7 +48,7 @@ const proof = [
   { skill: "Power BI and DAX", claim: "Built a report with 22 DAX measures and year-on-year comparisons", project: "finsight-finance-analysis" },
   { skill: "Python", claim: "Cleaned 50,069 raw rows in a notebook that records every decision", project: "finsight-finance-analysis" },
   { skill: "Leading delivery", claim: "Integrated the warehouse and Power BI report and built the Meridian web demo", project: "meridian-supply-chain-intelligence" },
-  { skill: "Teaching", claim: `I teach SQL and Power BI at eYouth. In 2026, ${teachingImpact.students} students attended my Digital Egypt Cubs sessions`, project: null },
+  { skill: "Teaching", claim: <>I taught <Kpi value="100+" /> learners at Almentor. At eYouth I teach SQL and Power BI. In 2026, {teachingImpact.students} students attended my Digital Egypt Cubs sessions</>, project: null },
 ];
 
 const [flagship, ...rest] = projects;
@@ -58,25 +58,30 @@ function Hero() {
   return (
     <section className="on-studio bg-studio text-studio-text">
       <div className="shell relative flex flex-col lg:block">
-        <div className="portrait-light relative -mx-[clamp(1.25rem,4vw,3.5rem)] h-[min(48svh,27rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-auto lg:w-[54%]">
+        <div className="portrait-light relative -mx-[clamp(1.25rem,4vw,3.5rem)] h-[min(43svh,27rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:h-auto lg:w-[54%]">
           <Image src="/images/omar-portrait-suit-v2.webp" alt="Portrait of Omar Rezk" fill preload sizes="(max-width: 1024px) 100vw, 54vw" className="portrait-fade object-cover object-[50%_18%]" />
         </div>
         <div className="relative z-10 -mt-14 pb-24 lg:mt-0 lg:flex lg:min-h-[min(40rem,calc(100svh-12.5rem))] lg:flex-col lg:justify-center lg:py-14">
           <h1 className="type-hero max-w-[6ch]">Omar Rezk</h1>
-          <p className="mt-5 text-balance text-lg font-medium text-studio-muted sm:text-xl lg:mt-7">{roles}</p>
+          <p className="mt-4 text-base font-semibold leading-tight sm:text-xl lg:mt-6">
+            <span className="block text-2xl font-bold sm:text-3xl">Data Engineering</span>{" "}
+            <span className="block">Data Analytics · Business Intelligence</span>
+          </p>
+          <p className="mt-2 text-balance font-medium text-studio-muted lg:text-lg">{roles}</p>
           <p className="type-finding mt-3 max-w-[19ch]">Data made clear. <span className="hero-type">Decisions made better.</span></p>
-          <div className="mt-7 flex flex-wrap gap-3 lg:mt-9">
+          <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
             <Link href="/projects/" className="btn btn-primary">Explore my work</Link>
             <a href={cv.href} download={cv.download} className="btn btn-quiet">Download CV</a>
           </div>
         </div>
       </div>
       <div className="border-t border-studio-line">
-        <dl className="shell grid grid-cols-2 gap-x-8 gap-y-6 py-7 lg:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 max-w-[24ch] text-[0.95rem] leading-snug text-studio-muted">{fact.label}</dt>
-              <dd className="type-data text-3xl font-bold"><Kpi value={fact.value} /></dd>
+        {/* Reserve the desktop contact link’s safe area beside the workflow. */}
+        <dl className="shell grid gap-x-8 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:pe-48">
+          {workflow.map(([area, detail]) => (
+            <div key={area}>
+              <dt className="type-sub">{area}</dt>
+              <dd className="mt-2 max-w-[28ch] leading-snug text-studio-muted">{detail}</dd>
             </div>
           ))}
         </dl>
@@ -162,7 +167,7 @@ export default function HomePage() {
 
       <section className="shell py-16 lg:py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h2 className="type-section max-w-[24ch]">Analysing, teaching and evaluating AI, often at the same time</h2>
+          <h2 className="type-section max-w-[24ch]">My work in analytics, teaching and AI evaluation</h2>
           <Link href="/about/#experience" className="link inline-flex min-h-11 items-center">Read about each role</Link>
         </div>
         <CareerTimeline />
