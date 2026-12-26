@@ -612,3 +612,75 @@ test("motion enhances the static figures and stops on a reduced motion change", 
   await expect(page.locator(".hero-type")).toHaveCSS("animation-name", "none");
   await expect(kpi).not.toHaveClass(/entered/);
 });
+
+async function expectGalleryStill(rail: Locator) {
+  // Observe several animation frames. A single scrollLeft sample can miss slow movement.
+  await expect.poll(() => rail.evaluate(async (el) => {
+    const start = el.scrollLeft;
+    for (let frame = 0; frame < 12; frame++) await new Promise<number>(requestAnimationFrame);
+    return el.scrollLeft - start;
+  })).toBe(0);
+}
+
+test("the certificate gallery stops under the pointer and opens the chosen scan", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/certificates/");
+  const rail = page.locator(".certificate-rail");
+  await rail.scrollIntoViewIfNeeded();
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(5);
+  await rail.hover();
+  await expectGalleryStill(rail);
+  const sql = rail.getByRole("link", { name: /^View SQL Masterclass/ });
+  await tap(sql);
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Open the original scan" }))
+    .toHaveAttribute("href", "/images/certificates/almentor-sql-masterclass.jpg");
+  await page.keyboard.press("Escape");
+  await expect(sql).toBeFocused();
+  await tap(page.getByRole("button", { name: "Play gallery" }));
+  const resumed = await rail.evaluate((el) => el.scrollLeft);
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(resumed + 5);
+  const ai = rail.getByRole("link", { name: /^View Artificial Intelligence/ });
+  await ai.focus();
+  await expect(ai).toBeFocused();
+  await expectGalleryStill(rail);
+});
+
+test("the certificate gallery can be paused and restarted", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/certificates/");
+  const rail = page.locator(".certificate-rail");
+  await rail.scrollIntoViewIfNeeded();
+  const position = () => rail.evaluate((el) => el.scrollLeft);
+  await expect.poll(position).toBeGreaterThan(5);
+  await tap(page.getByRole("button", { name: "Pause gallery" }));
+  await expectGalleryStill(rail);
+  const stopped = await position();
+  await tap(page.getByRole("button", { name: "Play gallery" }));
+  await expect.poll(position).toBeGreaterThan(stopped + 5);
+});
+
+test("reduced motion starts the mobile certificate gallery paused with manual browsing and a grid", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/certificates/");
+  const rail = page.locator(".certificate-rail");
+  await expect(page.getByRole("button", { name: "Play gallery" })).toBeVisible();
+  await rail.scrollIntoViewIfNeeded();
+  await expectGalleryStill(rail);
+  const sql = page.getByRole("link", { name: /^View SQL Masterclass/ });
+  await tap(page.getByRole("button", { name: "Next certificate" }));
+  await expect(sql).toBeInViewport({ ratio: 0.9 });
+  await tap(page.getByRole("button", { name: "Previous certificate" }));
+  await expect(page.locator("#eyouth-deci-2026 a")).toBeInViewport({ ratio: 0.9 });
+  await tap(page.getByRole("button", { name: "Grid view" }));
+  const scans = page.getByRole("link", { name: /^View .* certificate$/ });
+  await expect(scans).toHaveCount(9);
+  expect(await scans.evaluateAll((links) => links.every((link) => {
+    const box = link.getBoundingClientRect();
+    return box.left >= 0 && box.right <= window.innerWidth;
+  }))).toBe(true);
+  await tap(page.getByRole("button", { name: "Gallery view" }));
+  await expect(rail).toBeVisible();
+  await expectGalleryStill(rail);
+});
