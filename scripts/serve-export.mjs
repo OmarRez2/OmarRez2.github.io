@@ -32,6 +32,13 @@ createServer(async (req, res) => {
   try {
     let file = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
+    // Next on Windows writes nested page segments where Pages uses a dotted filename.
+    // Prefer the real export and only translate a missing page segment on Windows.
+    if (process.platform === 'win32' && file.endsWith('.__PAGE__.txt')) {
+      const nested = file.replace(/(__next\.[\w-]+)((?:\.[\w$-]+)*)\.__PAGE__\.txt$/,
+        (_, prefix, segments) => prefix + segments.replaceAll('.', sep) + sep + '__PAGE__.txt');
+      if (nested !== file && !(await stat(file).catch(() => undefined))) file = nested;
+    }
     const info = await stat(file);
     if (info.isDirectory()) file = resolve(file, 'index.html');
     else if (extname(file) === '.mp4') return serveVideo(file, info.size, req, res);
