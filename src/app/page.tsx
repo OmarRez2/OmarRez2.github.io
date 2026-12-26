@@ -76,7 +76,8 @@ function Hero() {
         </div>
       </div>
       <div className="border-t border-studio-line">
-        <dl className="shell grid gap-x-8 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Reserve the desktop contact link’s safe area beside the workflow. */}
+        <dl className="shell grid gap-x-8 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:pe-48">
           {workflow.map(([area, detail]) => (
             <div key={area}>
               <dt className="type-sub">{area}</dt>
