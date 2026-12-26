@@ -575,11 +575,62 @@ body:has(dialog[open], :popover-open, input:focus, textarea:focus) .talk-link { 
 .showcase a::after { z-index: 1; }
 .credential:has(:focus-visible), .showcase:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 5px; }
 
+/* The same list is a regular grid in print and without JavaScript. */
+.gallery-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 2rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .95rem;
+  font-weight: 650;
+}
+.gallery-control:last-child { padding-inline: .9rem; }
+.gallery-play {
+  min-width: 6.25rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.gallery-control:hover { border-color: var(--ink); }
+@media (max-width: 36rem) {
+  .certificate-filters { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .certificate-filters .chip-button { padding-inline: .25rem; }
+  .gallery-play { min-width: 5.25rem; }
+  .gallery-control:last-child { padding-inline: .55rem; }
+}
+@media (max-width: 23rem) {
+  .gallery-control:last-child { padding-inline: .3rem; }
+  .gallery-control:last-child svg { display: none; }
+}
+@media screen and (scripting: enabled) {
+  .certificate-rail {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(89%, clamp(22rem, 38vw, 28rem));
+    gap: clamp(.875rem, 2vw, 1.5rem);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 1rem;
+    scrollbar-color: var(--muted) var(--context-soft);
+    scrollbar-width: thin;
+  }
+  .certificate-rail .credential:is(:target, :has(:focus-visible)) { outline-offset: -3px; }
+  @media (max-width: 36rem) {
+    .certificate-rail { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --settle: cubic-bezier(.2,.72,.22,1); --enter: 380ms var(--settle); }
   .hero-type { animation: type-line 820ms steps(22) 120ms backwards; }
   @keyframes type-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  :is(.credential, .showcase, .career-step, #work article).entered,
+  :is(.credential:not(.certificate-rail > *), .showcase, .career-step, #work article).entered,
   .career-step details[open] ul { animation: arrive var(--enter) backwards; }
   :is(.credential, .showcase).entered:nth-child(even) { animation-delay: 45ms; }
   .credential.entered:nth-child(3n) { animation-delay: 85ms; }
